@@ -1,0 +1,966 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FURIA CS 1.6 | Sunucu Durumu</title>
+  <meta name="description" content="Furia Community CS 1.6 sunucularının canlı durumu, oyuncu sayısı ve Top 15 sıralaması." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Teko:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b0d0b;
+      --bg2:#121612;
+      --panel:#151a15;
+      --panel2:#1a211a;
+      --line:#2a3528;
+      --line2:#3a4a36;
+      --text:#e8efe3;
+      --muted:#97a792;
+      --green:#8fd14a;
+      --green2:#b7ff5a;
+      --amber:#e8c35a;
+      --red:#ff6a5a;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+      --radius:10px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:"IBM Plex Sans", system-ui, -apple-system, sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(1200px 500px at 15% -10%, rgba(143,209,74,.18), transparent 60%),
+        radial-gradient(900px 400px at 85% 0%, rgba(232,195,90,.10), transparent 60%),
+        linear-gradient(180deg, #0a0d0a 0%, #0d110d 40%, #0a0d0a 100%);
+      min-height:100vh;
+      overflow-x:hidden;
+    }
+    body::before{
+      content:"";
+      position:fixed; inset:0;
+      background-image:
+        linear-gradient(rgba(143,209,74,.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(143,209,74,.025) 1px, transparent 1px);
+      background-size:32px 32px;
+      pointer-events:none;
+      mask-image:linear-gradient(180deg, rgba(0,0,0,.7), transparent 85%);
+    }
+    a{color:inherit}
+    .wrap{width:min(1180px, calc(100% - 40px)); margin:0 auto; position:relative;}
+    /* Header */
+    .topbar{
+      border-bottom:1px solid var(--line);
+      background:rgba(10,13,10,.82);
+      backdrop-filter: blur(8px);
+      position:sticky; top:0; z-index:20;
+    }
+    .topbar .wrap{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:16px; padding:14px 0;
+    }
+    .brand{
+      display:flex; align-items:center; gap:14px; text-decoration:none;
+    }
+    .brand-mark{
+      width:44px; height:44px; border-radius:8px;
+      background:linear-gradient(180deg, #2a3a24, #171f15);
+      border:1px solid var(--line2);
+      display:grid; place-items:center;
+      color:var(--green2);
+      font-family:"Teko", sans-serif;
+      font-size:28px; font-weight:700; line-height:1;
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
+    }
+    .brand-text{line-height:1}
+    .brand-name{
+      font-family:"Teko", sans-serif;
+      font-size:34px; font-weight:700; letter-spacing:.04em;
+      display:block; color:#f2f7ee;
+    }
+    .brand-name span{color:var(--green)}
+    .brand-sub{
+      font-size:11px; letter-spacing:.22em; text-transform:uppercase;
+      color:var(--muted); margin-top:4px; display:block;
+    }
+    .nav{display:flex; gap:10px; flex-wrap:wrap; align-items:center;}
+    .nav a{
+      text-decoration:none; color:#cfd9c9;
+      font-size:13px; font-weight:600; letter-spacing:.06em; text-transform:uppercase;
+      padding:10px 12px; border-radius:6px;
+      transition:all .18s ease;
+    }
+    .nav a:hover{color:var(--green2); background:rgba(143,209,74,.06);}
+    .nav .btn-discord{
+      background:rgba(143,209,74,.1);
+      border:1px solid rgba(143,209,74,.35);
+      color:var(--green2);
+      margin-left:6px;
+    }
+    .nav .btn-discord:hover{background:rgba(143,209,74,.18);}
+    /* Hero */
+    .hero{padding:56px 0 28px;}
+    .eyebrow{
+      display:inline-flex; align-items:center; gap:10px;
+      font-size:12px; font-weight:700; letter-spacing:.2em; text-transform:uppercase;
+      color:var(--green);
+      margin-bottom:16px;
+    }
+    .eyebrow::before{
+      content:""; width:28px; height:2px; background:var(--green); border-radius:2px;
+    }
+    h1{
+      font-family:"Teko", sans-serif;
+      font-size:clamp(48px, 8vw, 92px);
+      line-height:.9; margin:0;
+      font-weight:700; letter-spacing:.01em;
+      text-transform:uppercase;
+      color:#f3f8ef;
+      max-width:900px;
+    }
+    h1 .accent{color:var(--green); display:block;}
+    .hero p.lead{
+      margin:22px 0 0;
+      max-width:700px;
+      color:#b7c5b2;
+      font-size:17px;
+      line-height:1.75;
+    }
+    .hero-actions{margin-top:28px; display:flex; gap:12px; flex-wrap:wrap;}
+    .btn{
+      display:inline-flex; align-items:center; gap:10px;
+      padding:14px 22px;
+      font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase;
+      text-decoration:none; border-radius:6px; border:1px solid transparent;
+      transition:all .18s ease; cursor:pointer; font-family:inherit;
+    }
+    .btn-primary{
+      background:linear-gradient(180deg, #9cda56, #76b53a);
+      color:#14210e; border-color:#a6e26a;
+      box-shadow:0 6px 18px rgba(143,209,74,.2);
+    }
+    .btn-primary:hover{filter:brightness(1.06); transform:translateY(-1px);}
+    .btn-ghost{
+      background:rgba(255,255,255,.03);
+      border-color:var(--line2); color:#dbe5d6;
+    }
+    .btn-ghost:hover{border-color:#5a6e54; background:rgba(255,255,255,.06);}
+    .stats-strip{
+      margin-top:34px;
+      display:flex; gap:28px; flex-wrap:wrap;
+      padding-top:24px; border-top:1px solid var(--line);
+    }
+    .stat{min-width:120px;}
+    .stat .label{
+      font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted);
+      display:block; margin-bottom:6px;
+    }
+    .stat .value{
+      font-family:"Teko", sans-serif; font-size:38px; line-height:1;
+      color:#f0f6ec; font-weight:600;
+    }
+    .stat .value.green{color:var(--green2);}
+    /* Section */
+    .section{padding:26px 0 10px;}
+    .section-head{
+      display:flex; align-items:flex-end; justify-content:space-between;
+      gap:20px; flex-wrap:wrap; margin-bottom:20px;
+    }
+    .section-head h2{
+      font-family:"Teko", sans-serif;
+      font-size:clamp(34px, 5vw, 54px);
+      line-height:.95; margin:0;
+      text-transform:uppercase; font-weight:700;
+    }
+    .section-head h2 em{font-style:normal; color:var(--green);}
+    .section-head p{
+      margin:10px 0 0; color:var(--muted); max-width:620px; line-height:1.7; font-size:15px;
+    }
+    .live-badge{
+      display:inline-flex; align-items:center; gap:8px;
+      font-size:12px; font-weight:700; letter-spacing:.1em; text-transform:uppercase;
+      color:#b9c8b3; padding:10px 14px;
+      background:rgba(255,255,255,.03); border:1px solid var(--line); border-radius:6px;
+      white-space:nowrap;
+    }
+    .dot{
+      width:9px; height:9px; border-radius:50%; background:#5d6a5a;
+      box-shadow:0 0 0 4px rgba(93,106,90,.15);
+      flex-shrink:0;
+    }
+    .dot.on{background:#7dff6a; box-shadow:0 0 0 4px rgba(125,255,106,.12); animation:pulse 1.8s infinite;}
+    .dot.off{background:#ff7668; box-shadow:0 0 0 4px rgba(255,118,104,.12);}
+    @keyframes pulse{
+      0%{box-shadow:0 0 0 4px rgba(125,255,106,.12)}
+      50%{box-shadow:0 0 0 8px rgba(125,255,106,.06)}
+      100%{box-shadow:0 0 0 4px rgba(125,255,106,.12)}
+    }
+    /* Server cards */
+    .servers{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:20px;}
+    .server-card{
+      background:linear-gradient(180deg, #171d17, #131813);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      padding:24px;
+      box-shadow:var(--shadow);
+      position:relative;
+      overflow:hidden;
+      transition:border-color .2s ease, transform .2s ease;
+    }
+    .server-card:hover{border-color:#43523f; transform:translateY(-2px);}
+    .server-card::after{
+      content:"";
+      position:absolute; top:0; left:0; right:0; height:3px;
+      background:linear-gradient(90deg, var(--green), rgba(143,209,74,.1));
+      opacity:.9;
+    }
+    .server-card.alt::after{
+      background:linear-gradient(90deg, var(--amber), rgba(232,195,90,.1));
+    }
+    .card-top{
+      display:flex; align-items:flex-start; justify-content:space-between; gap:16px;
+      margin-bottom:20px;
+    }
+    .server-tag{
+      font-size:11px; font-weight:700; letter-spacing:.16em; text-transform:uppercase;
+      color:var(--muted); margin-bottom:8px; display:block;
+    }
+    .server-card h3{
+      font-family:"Teko", sans-serif;
+      font-size:42px; line-height:.95; margin:0;
+      text-transform:uppercase; font-weight:700;
+      letter-spacing:.01em;
+    }
+    .status-pill{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:8px 12px; border-radius:999px;
+      font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase;
+      background:#111611; border:1px solid #2d382b; color:#b9c8b3;
+      white-space:nowrap; flex-shrink:0;
+    }
+    .server-meta{
+      display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:12px;
+      margin-bottom:20px;
+    }
+    .meta-box{
+      background:rgba(0,0,0,.2);
+      border:1px solid #232c22;
+      border-radius:8px;
+      padding:14px 14px 12px;
+      min-width:0;
+    }
+    .meta-box .k{
+      display:block; font-size:10px; font-weight:700; letter-spacing:.14em;
+      text-transform:uppercase; color:#8e9d89; margin-bottom:8px;
+    }
+    .meta-box .v{
+      display:block; font-size:16px; font-weight:600; color:#edf3e9;
+      white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+    }
+    .meta-box .v.big{
+      font-family:"Teko", sans-serif; font-size:30px; line-height:1; font-weight:600;
+    }
+    .server-ip{
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+      padding:14px 16px;
+      background:#101510; border:1px solid #2a3429; border-radius:8px;
+      margin-bottom:16px;
+    }
+    .server-ip code{
+      font-family:"IBM Plex Sans", ui-monospace, monospace;
+      font-size:15px; color:#dce8d6; letter-spacing:.02em;
+      word-break:break-all;
+    }
+    .copy-btn{
+      background:transparent; border:1px solid #3a4738; color:#c9d7c3;
+      padding:8px 10px; border-radius:5px; font-size:11px; font-weight:700;
+      letter-spacing:.06em; text-transform:uppercase; cursor:pointer;
+      font-family:inherit; white-space:nowrap;
+    }
+    .copy-btn:hover{border-color:var(--green); color:var(--green2);}
+    .card-actions{display:flex; gap:10px; flex-wrap:wrap;}
+    .card-actions .btn{padding:12px 16px; font-size:12px;}
+    .btn-amber{
+      background:rgba(232,195,90,.1); border-color:rgba(232,195,90,.35); color:#f0d37a;
+    }
+    .btn-amber:hover{background:rgba(232,195,90,.16);}
+    .players-wrap{margin-top:18px; border-top:1px solid #232c22; padding-top:16px;}
+    .players-toggle{
+      background:none; border:none; color:#aebca8; font:inherit;
+      font-size:13px; font-weight:600; cursor:pointer; padding:0;
+      display:flex; align-items:center; gap:8px;
+    }
+    .players-toggle:hover{color:var(--green2);}
+    .players-list{
+      margin:12px 0 0; padding:0; list-style:none;
+      display:none; grid-template-columns:repeat(2, minmax(0,1fr)); gap:6px 14px;
+      max-height:220px; overflow:auto;
+    }
+    .players-list.show{display:grid;}
+    .players-list li{
+      font-size:13px; color:#c9d6c4; padding:6px 0;
+      border-bottom:1px solid #1d251c;
+      white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+    }
+    .players-list li span{color:#7f8e7a; margin-right:8px; font-size:11px;}
+    .updated-note{
+      margin-top:14px; font-size:12px; color:#7f8e7a;
+      min-height:18px;
+    }
+    /* Top15 */
+    .table-panel{
+      background:linear-gradient(180deg, #161c16, #121712);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      overflow:hidden;
+      box-shadow:var(--shadow);
+    }
+    .table-tools{
+      padding:18px 20px;
+      border-bottom:1px solid var(--line);
+      display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;
+      background:rgba(0,0,0,.15);
+    }
+    .table-tools .hint{color:var(--muted); font-size:14px; line-height:1.6;}
+    .table-tools .hint strong{color:#dce8d7;}
+    .refresh-btn{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:10px 14px; border-radius:6px;
+      background:#1a2219; border:1px solid #344132; color:#d8e4d3;
+      font:inherit; font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase;
+      cursor:pointer;
+    }
+    .refresh-btn:hover{border-color:var(--green); color:var(--green2);}
+    .table-wrap{overflow:auto;}
+    table{width:100%; border-collapse:collapse; min-width:720px;}
+    th, td{
+      padding:14px 16px; text-align:left;
+      border-bottom:1px solid #222a21;
+      font-size:14px;
+    }
+    th{
+      font-size:11px; font-weight:700; letter-spacing:.14em; text-transform:uppercase;
+      color:#93a28e; background:#111611;
+      position:sticky; top:0;
+    }
+    tbody tr:hover{background:rgba(143,209,74,.04);}
+    tbody tr:last-child td{border-bottom:none;}
+    .rank{
+      font-family:"Teko", sans-serif; font-size:24px; line-height:1;
+      color:#7f8f7a; font-weight:600; width:70px;
+    }
+    tr:nth-child(1) .rank{color:#f2cf63;}
+    tr:nth-child(2) .rank{color:#d7ddd9;}
+    tr:nth-child(3) .rank{color:#d29a6a;}
+    .player-name{font-weight:600; color:#eef4ea;}
+    .badge-rank{
+      display:inline-block; padding:5px 9px; border-radius:4px;
+      background:#1b231a; border:1px solid #2f3a2d;
+      color:#c3d1bd; font-size:12px; white-space:nowrap;
+    }
+    .num{font-variant-numeric:tabular-nums; color:#dce6d7;}
+    .kda{font-weight:700; color:var(--green2);}
+    .skeleton{
+      height:14px; width:100%; max-width:180px; border-radius:4px;
+      background:linear-gradient(90deg, #1a2119 25%, #232c22 37%, #1a2119 63%);
+      background-size:400% 100%; animation:shimmer 1.2s infinite;
+    }
+    @keyframes shimmer{0%{background-position:100% 0}100%{background-position:0 0}}
+    .table-foot{
+      padding:16px 20px; border-top:1px solid var(--line);
+      display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap;
+      font-size:13px; color:#869485; background:rgba(0,0,0,.12);
+    }
+    .table-foot a{color:var(--green); text-decoration:none; font-weight:600;}
+    .table-foot a:hover{text-decoration:underline;}
+    /* Footer */
+    footer{
+      padding:38px 0 46px; margin-top:36px;
+      border-top:1px solid var(--line);
+      color:#879585; font-size:14px;
+    }
+    .foot{display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; align-items:flex-start;}
+    .foot .brand-name{font-size:28px;}
+    .foot-links{display:flex; gap:10px 18px; flex-wrap:wrap;}
+    .foot-links a{color:#b8c6b2; text-decoration:none; font-weight:600;}
+    .foot-links a:hover{color:var(--green2);}
+    .foot small{display:block; margin-top:14px; color:#72806f; line-height:1.7; max-width:720px;}
+    /* Responsive */
+    @media (max-width: 980px){
+      .servers{grid-template-columns:1fr;}
+    }
+    @media (max-width: 720px){
+      .topbar .wrap{flex-direction:column; align-items:flex-start;}
+      .nav{width:100%;}
+      .nav a{padding:10px 8px;}
+      .hero{padding-top:38px;}
+      .server-meta{grid-template-columns:1fr;}
+      .server-ip{flex-direction:column; align-items:flex-start;}
+      .players-list{grid-template-columns:1fr;}
+      .hide-m{display:none;}
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="#ust">
+        <div class="brand-mark" aria-hidden="true">F</div>
+        <div class="brand-text">
+          <span class="brand-name"><span>FURIA</span> COMMUNITY</span>
+          <span class="brand-sub">Counter-Strike 1.6</span>
+        </div>
+      </a>
+      <nav class="nav" aria-label="Ana menü">
+        <a href="#sunucular">Sunucular</a>
+        <a href="#top15">Top 15</a>
+        <a href="https://furiazm.com" target="_blank" rel="noopener">FuriaZM</a>
+        <a class="btn-discord" href="https://discord.gg/furiaclancs" target="_blank" rel="noopener">Discord</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="ust">
+    <section class="hero">
+      <div class="wrap">
+        <div class="eyebrow">Türkiye CS 1.6 Topluluğu</div>
+        <h1>Sunucu Durumu <span class="accent">Canlı.</span></h1>
+        <p class="lead">
+          Furia Community CS 1.6 sunucularını buradan takip et. Hangi sunucu açık, kaç kişi oynuyor, hangi harita dönüyor ve Top 15 sıralaması nasıl; hepsi tek sayfada.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#sunucular">Sunuculara Bak</a>
+          <a class="btn btn-ghost" href="#top15">Top 15 Sıralama</a>
+        </div>
+
+        <div class="stats-strip" aria-label="Özet">
+          <div class="stat">
+            <span class="label">Sunucu</span>
+            <div class="value">2</div>
+          </div>
+          <div class="stat">
+            <span class="label">Toplam Oyuncu</span>
+            <div class="value green" id="totalPlayers">-</div>
+          </div>
+          <div class="stat">
+            <span class="label">Aktif Sunucu</span>
+            <div class="value" id="onlineServers">-</div>
+          </div>
+          <div class="stat">
+            <span class="label">Son Kontrol</span>
+            <div class="value" id="lastCheck" style="font-size:28px;">-</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="sunucular">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Sunucular</div>
+            <h2>Oyuna <em>Bağlan</em></h2>
+            <p>Canlı durum OyunYoneticisi sunucu verisinden çekilir. "Oyuna Gir" butonu Steam üzerinden bağlanır; Steam yoksa IP adresini kopyalayıp konsola <code style="color:#d7e6cc">connect IP:PORT</code> yazabilirsin.</p>
+          </div>
+          <div class="live-badge" id="globalLiveBadge">
+            <span class="dot" id="globalDot"></span>
+            <span id="globalLiveText">Durum kontrol ediliyor</span>
+          </div>
+        </div>
+
+        <div class="servers">
+          <!-- Server 1 -->
+          <article class="server-card" id="card-155">
+            <div class="card-top">
+              <div>
+                <span class="server-tag">Zombie Plague #1</span>
+                <h3 id="name-155">FURIA ZOMBIE PLAGUE</h3>
+              </div>
+              <div class="status-pill">
+                <span class="dot" id="dot-155"></span>
+                <span id="pill-155">Kontrol</span>
+              </div>
+            </div>
+
+            <div class="server-meta">
+              <div class="meta-box">
+                <span class="k">Durum</span>
+                <span class="v" id="status-155">Bekleniyor</span>
+              </div>
+              <div class="meta-box">
+                <span class="k">Oyuncu</span>
+                <span class="v big" id="players-155">- / -</span>
+              </div>
+              <div class="meta-box">
+                <span class="k">Harita</span>
+                <span class="v" id="map-155" title="-">-</span>
+              </div>
+            </div>
+
+            <div class="server-ip">
+              <code id="ip-155">95.173.173.155:27015</code>
+              <button class="copy-btn" data-copy="95.173.173.155:27015">IP Kopyala</button>
+            </div>
+
+            <div class="card-actions">
+              <a class="btn btn-primary" href="steam://connect/95.173.173.155:27015">Oyuna Gir</a>
+              <a class="btn btn-ghost" href="https://furiazm.com/community-server.html?mode=plague" target="_blank" rel="noopener">Sunucu Sayfası</a>
+            </div>
+
+            <div class="players-wrap">
+              <button class="players-toggle" data-toggle="plist-155" aria-expanded="false">
+                <span aria-hidden="true">▸</span> Oyuncu listesini göster
+              </button>
+              <ul class="players-list" id="plist-155" aria-label="Zombie Plague oyuncu listesi"></ul>
+            </div>
+            <div class="updated-note" id="updated-155"></div>
+          </article>
+
+          <!-- Server 2 -->
+          <article class="server-card alt" id="card-154">
+            <div class="card-top">
+              <div>
+                <span class="server-tag">Zombie Escape #2</span>
+                <h3 id="name-154">FURIA ZOMBIE ESCAPE</h3>
+              </div>
+              <div class="status-pill">
+                <span class="dot" id="dot-154"></span>
+                <span id="pill-154">Kontrol</span>
+              </div>
+            </div>
+
+            <div class="server-meta">
+              <div class="meta-box">
+                <span class="k">Durum</span>
+                <span class="v" id="status-154">Bekleniyor</span>
+              </div>
+              <div class="meta-box">
+                <span class="k">Oyuncu</span>
+                <span class="v big" id="players-154">- / -</span>
+              </div>
+              <div class="meta-box">
+                <span class="k">Harita</span>
+                <span class="v" id="map-154" title="-">-</span>
+              </div>
+            </div>
+
+            <div class="server-ip">
+              <code id="ip-154">95.173.173.154:27015</code>
+              <button class="copy-btn" data-copy="95.173.173.154:27015">IP Kopyala</button>
+            </div>
+
+            <div class="card-actions">
+              <a class="btn btn-primary" href="steam://connect/95.173.173.154:27015">Oyuna Gir</a>
+              <a class="btn btn-ghost btn-amber" href="https://furiazm.com/community-server.html?mode=escape" target="_blank" rel="noopener">Sunucu Sayfası</a>
+            </div>
+
+            <div class="players-wrap">
+              <button class="players-toggle" data-toggle="plist-154" aria-expanded="false">
+                <span aria-hidden="true">▸</span> Oyuncu listesini göster
+              </button>
+              <ul class="players-list" id="plist-154" aria-label="Zombie Escape oyuncu listesi"></ul>
+            </div>
+            <div class="updated-note" id="updated-154"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="top15" style="padding-top:44px;">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Zombie Plague Sıralama</div>
+            <h2>İz Bırakan <em>Oyuncular</em></h2>
+            <p>Bu tablo FuriaZM Zombie Plague sunucusunun Top 15 sıralamasını gösterir. Veriler otomatik yenilenir.</p>
+          </div>
+        </div>
+
+        <div class="table-panel">
+          <div class="table-tools">
+            <div class="hint">
+              <strong id="rankingLabel">Sıralama yükleniyor...</strong>
+              <div id="rankingMeta" style="margin-top:4px; font-size:12px; color:#7f8e7a;"></div>
+            </div>
+            <button class="refresh-btn" id="refreshBtn" type="button" title="Durumları ve tabloyu yenile">
+              <span aria-hidden="true">↻</span> Yenile
+            </button>
+          </div>
+          <div class="table-wrap">
+            <table aria-label="Top 15 oyuncu sıralaması">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Oyuncu</th>
+                  <th>Rütbe</th>
+                  <th>Zombi Öldürme</th>
+                  <th>Enfekte</th>
+                  <th>KDA</th>
+                </tr>
+              </thead>
+              <tbody id="top15Body">
+                <!-- filled by JS -->
+              </tbody>
+            </table>
+          </div>
+          <div class="table-foot">
+            <span id="rankingFoot">Kaynak: furiazm.com/api/top15.php</span>
+            <a href="https://furiazm.com/#top15" target="_blank" rel="noopener">FuriaZM'de gör →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <div>
+        <div class="brand-name" style="font-family:'Teko',sans-serif; font-weight:700; letter-spacing:.04em;"><span style="color:var(--green)">FURIA</span> COMMUNITY</div>
+        <small>
+          Bu sayfa Furia Community CS 1.6 sunucularının canlı durumunu göstermek için hazırlanmıştır.
+          Sunucu durum verisi OyunYoneticisi üzerinden, Top 15 verisi FuriaZM API üzerinden alınır.
+        </small>
+      </div>
+      <div class="foot-links">
+        <a href="https://furiazm.com" target="_blank" rel="noopener">furiazm.com</a>
+        <a href="https://discord.gg/furiaclancs" target="_blank" rel="noopener">Discord</a>
+        <a href="https://www.instagram.com/furiazm" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    // --- Config ---
+    const SERVERS = [
+      { id: '155', ip: '95.173.173.155', port: '27015', label: 'Zombie Plague' },
+      { id: '154', ip: '95.173.173.154', port: '27015', label: 'Zombie Escape' }
+    ];
+
+    // Use local /api proxy on Vercel (same-origin) to avoid CORS issues.
+    // Falls back to public sources when opened as a plain file.
+    const IS_FILE = location.protocol === 'file:';
+    const STATUS_API = (ip, port) => IS_FILE
+      ? `http://tracker.oyunyoneticisi.com/api.php?ip=${encodeURIComponent(ip)}&port=${encodeURIComponent(port)}`
+      : `/api/status?ip=${encodeURIComponent(ip)}&port=${encodeURIComponent(port)}`;
+    const TOP15_API = () => IS_FILE
+      ? 'https://furiazm.com/api/top15.php'
+      : '/api/top15';
+
+    const $ = (id) => document.getElementById(id);
+
+    function esc(s) {
+      return String(s ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function setDot(id, state) {
+      const el = $(id);
+      el.className = 'dot ' + (state || '');
+    }
+
+    function fmtTime(iso) {
+      if (!iso) return '';
+      try {
+        const d = new Date(iso);
+        if (isNaN(d.getTime())) return iso;
+        return d.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      } catch { return iso; }
+    }
+
+    function normalizeStatus(payload) {
+      // Supports our /api/status (OyunYoneticisi tracker shape) and the furiazm status shape.
+      if (!payload) return null;
+
+      // OyunYoneticisi tracker: { success, server:{status,name,map,players,playersmax,...}, players:[{name,score,time}] }
+      if (payload.server && typeof payload.server === 'object') {
+        const s = payload.server;
+        const online = s.status === 'online';
+        return {
+          online,
+          name: s.name || '',
+          map: s.map || '-',
+          players: Number(s.players ?? 0),
+          maxPlayers: Number(s.playersmax ?? 0),
+          playerList: Array.isArray(payload.players) ? payload.players.map(p => ({ name: p.name, score: p.score, time: p.time })) : [],
+          checkedAt: payload.timestamp ? new Date(payload.timestamp * 1000).toISOString() : null,
+          source: 'OyunYoneticisi'
+        };
+      }
+
+      // furiazm.com/api/server_status.php: { online, name, map, players, max_players, player_list, checked_at }
+      if (typeof payload.online === 'boolean' || payload.players !== undefined) {
+        return {
+          online: !!payload.online,
+          name: payload.name || '',
+          map: payload.map || '-',
+          players: Number(payload.players ?? 0),
+          maxPlayers: Number(payload.max_players ?? 0),
+          playerList: Array.isArray(payload.player_list) ? payload.player_list.map(p => ({ name: p.name, score: p.score, time: p.time })) : [],
+          checkedAt: payload.checked_at || null,
+          source: payload.source || 'furiazm'
+        };
+      }
+      return null;
+    }
+
+    async function fetchStatus(server) {
+      const ctrl = new AbortController();
+      const t = setTimeout(() => ctrl.abort(), 10000);
+      try {
+        const r = await fetch(STATUS_API(server.ip, server.port), { signal: ctrl.signal, cache: 'no-store' });
+        const text = await r.text();
+        let data;
+        try { data = JSON.parse(text); } catch { throw new Error('Geçersiz yanıt'); }
+        return normalizeStatus(data);
+      } finally {
+        clearTimeout(t);
+      }
+    }
+
+    function renderServer(server, data, error) {
+      const id = server.id;
+      const nameEl = $('name-' + id);
+      const statusEl = $('status-' + id);
+      const playersEl = $('players-' + id);
+      const mapEl = $('map-' + id);
+      const pillEl = $('pill-' + id);
+      const updatedEl = $('updated-' + id);
+      const listEl = $('plist-' + id);
+
+      if (error || !data) {
+        setDot('dot-' + id, 'off');
+        pillEl.textContent = 'Hata';
+        statusEl.textContent = 'Veri alınamadı';
+        statusEl.style.color = '#ff9a90';
+        playersEl.textContent = '- / -';
+        mapEl.textContent = '-';
+        mapEl.title = '-';
+        updatedEl.textContent = 'Durum alınamadı. Daha sonra tekrar dene.';
+        listEl.innerHTML = '<li><span>!</span>Oyuncu listesi yüklenemedi.</li>';
+        return { online: false, players: 0 };
+      }
+
+      if (data.name) nameEl.textContent = data.name;
+
+      const isFull = data.online && data.maxPlayers > 0 && data.players >= data.maxPlayers;
+      if (data.online) {
+        setDot('dot-' + id, 'on');
+        pillEl.textContent = isFull ? 'FULL' : 'Aktif';
+        statusEl.textContent = isFull ? 'Aktif (Dolu)' : 'Aktif / Çevrimiçi';
+        statusEl.style.color = '#9be86a';
+        if (isFull) { pillEl.style.borderColor = 'rgba(232,195,90,.45)'; pillEl.style.color = '#f0d37a'; }
+      } else {
+        setDot('dot-' + id, 'off');
+        pillEl.textContent = 'Kapalı';
+        statusEl.textContent = 'Çevrimdışı';
+        statusEl.style.color = '#ff9a90';
+      }
+
+      playersEl.textContent = data.players + ' / ' + data.maxPlayers;
+      mapEl.textContent = data.map || '-';
+      mapEl.title = data.map || '-';
+
+      const when = fmtTime(data.checkedAt);
+      updatedEl.textContent = (when ? ('Son kontrol: ' + when) : 'Son kontrol: şimdi') + (data.source ? (' · Kaynak: ' + data.source) : '');
+
+      // Player list
+      listEl.innerHTML = '';
+      const players = (data.playerList || []).filter(p => p && p.name);
+      if (players.length === 0) {
+        listEl.innerHTML = '<li><span>-</span>' + (data.online ? 'Oyuncu bilgisi görünmüyor.' : 'Sunucu çevrimdışı.') + '</li>';
+      } else {
+        // sort by score desc if present
+        players.sort((a,b) => (Number(b.score)||0) - (Number(a.score)||0));
+        players.forEach((p, i) => {
+          const li = document.createElement('li');
+          const score = (p.score !== undefined && p.score !== null && p.score !== '') ? (' · ' + p.score + ' skor') : '';
+          li.innerHTML = '<span>' + (i+1) + '.</span>' + esc(p.name) + '<span style="color:#6f7e6a">' + esc(score) + '</span>';
+          li.title = p.name;
+          listEl.appendChild(li);
+        });
+      }
+
+      return { online: data.online, players: data.online ? data.players : 0 };
+    }
+
+    function renderSkeletonRows() {
+      const body = $('top15Body');
+      body.innerHTML = '';
+      for (let i = 0; i < 8; i++) {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td class="rank">${String(i+1).padStart(2,'0')}</td>
+          <td><div class="skeleton" style="max-width:220px"></div></td>
+          <td><div class="skeleton" style="max-width:120px"></div></td>
+          <td><div class="skeleton" style="max-width:60px"></div></td>
+          <td><div class="skeleton" style="max-width:60px"></div></td>
+          <td><div class="skeleton" style="max-width:50px"></div></td>
+        `;
+        body.appendChild(tr);
+      }
+    }
+    async function loadTop15() {
+      const label = $('rankingLabel');
+      const meta = $('rankingMeta');
+      const foot = $('rankingFoot');
+      renderSkeletonRows();
+      label.textContent = 'Sıralama yükleniyor...';
+      meta.textContent = '';
+      try {
+        const ctrl = new AbortController();
+        const t = setTimeout(() => ctrl.abort(), 15000);
+        const r = await fetch(TOP15_API(), { cache: 'no-store', signal: ctrl.signal });
+        clearTimeout(t);
+        const data = await r.json();
+        const rows = Array.isArray(data.rows) ? data.rows : [];
+        const body = $('top15Body');
+        body.innerHTML = '';
+
+        if (!rows.length) {
+          body.innerHTML = '<tr><td colspan="6" style="padding:26px 16px; color:#97a692;">Sıralama verisi bulunamadı.</td></tr>';
+        } else {
+          rows.forEach((p, i) => {
+            const tr = document.createElement('tr');
+            const rank = String(i + 1).padStart(2, '0');
+            const name = esc(p.name || 'Oyuncu');
+            const rutbe = esc(p.rutbe || '-');
+            const zombie = Number.isFinite(+p.zombie) ? String(+p.zombie) : '-';
+            const enfekte = Number.isFinite(+p.enfekte) ? String(+p.enfekte) : '-';
+            const kda = (p.kda !== undefined && p.kda !== null && p.kda !== '') ? String(p.kda) : '-';
+            tr.innerHTML = `
+              <td class="rank">${rank}</td>
+              <td class="player-name" title="${name}">${name}</td>
+              <td><span class="badge-rank">${rutbe}</span></td>
+              <td class="num">${esc(zombie)}</td>
+              <td class="num">${esc(enfekte)}</td>
+              <td class="num kda">${esc(kda)}</td>
+            `;
+            body.appendChild(tr);
+          });
+        }
+
+        const live = !!data.live;
+        const updated = fmtTime(data.updated_at);
+        if (live) {
+          label.textContent = 'Canlı sıralama aktif';
+          label.style.color = '#cfe8be';
+          meta.textContent = updated ? ('Son güncelleme: ' + updated) : 'Canlı veri gösteriliyor.';
+        } else {
+          label.textContent = data.message || 'Canlı kaynağa ulaşılamadı; son kayıt gösteriliyor.';
+          label.style.color = '#e7d28a';
+          meta.textContent = updated ? ('Son başarılı güncelleme: ' + updated) : '';
+        }
+        foot.textContent = 'Kaynak: furiazm.com/api/top15.php' + (data.source ? (' · ' + data.source) : '');
+      } catch (e) {
+        const body = $('top15Body');
+        body.innerHTML = '<tr><td colspan="6" style="padding:26px 16px; color:#ffad9f;">Sıralama yüklenemedi. İnternet bağlantısını kontrol edip yenileyebilirsin.</td></tr>';
+        label.textContent = 'Sıralama yüklenemedi';
+        label.style.color = '#ffad9f';
+        meta.textContent = 'Hata: ' + (e && e.message ? e.message : 'bilinmiyor');
+      }
+    }
+
+    async function loadStatuses() {
+      const globalDot = $('globalDot');
+      const globalText = $('globalLiveText');
+      globalDot.className = 'dot';
+      globalText.textContent = 'Durum kontrol ediliyor...';
+
+      const results = await Promise.all(SERVERS.map(async (s) => {
+        try {
+          const data = await fetchStatus(s);
+          return { server: s, data, error: null };
+        } catch (e) {
+          return { server: s, data: null, error: e };
+        }
+      }));
+
+      let totalPlayers = 0;
+      let onlineCount = 0;
+      results.forEach(r => {
+        const out = renderServer(r.server, r.data, r.error);
+        totalPlayers += out.players;
+        if (out.online) onlineCount++;
+      });
+
+      $('totalPlayers').textContent = String(totalPlayers);
+      $('onlineServers').textContent = onlineCount + ' / ' + SERVERS.length;
+      const now = new Date();
+      $('lastCheck').textContent = now.toLocaleTimeString('tr-TR', { hour:'2-digit', minute:'2-digit' });
+
+      if (onlineCount > 0) {
+        globalDot.className = 'dot on';
+        globalText.textContent = onlineCount + ' sunucu aktif';
+      } else {
+        // maybe errors
+        const anyData = results.some(r => r.data);
+        if (!anyData) {
+          globalDot.className = 'dot off';
+          globalText.textContent = 'Durum alınamadı';
+        } else {
+          globalDot.className = 'dot off';
+          globalText.textContent = 'Sunucular çevrimdışı';
+        }
+      }
+    }
+
+    async function refreshAll() {
+      const btn = $('refreshBtn');
+      btn.disabled = true;
+      btn.style.opacity = '.7';
+      await Promise.all([loadStatuses(), loadTop15()]);
+      btn.disabled = false;
+      btn.style.opacity = '';
+    }
+
+    // Copy buttons
+    document.addEventListener('click', async (e) => {
+      const copyBtn = e.target.closest('[data-copy]');
+      if (copyBtn) {
+        const val = copyBtn.getAttribute('data-copy');
+        try {
+          await navigator.clipboard.writeText(val);
+          const old = copyBtn.textContent;
+          copyBtn.textContent = 'Kopyalandı';
+          setTimeout(() => copyBtn.textContent = old, 1400);
+        } catch {
+          // fallback
+          const ta = document.createElement('textarea');
+          ta.value = val; document.body.appendChild(ta); ta.select();
+          try { document.execCommand('copy'); copyBtn.textContent = 'Kopyalandı'; setTimeout(()=>copyBtn.textContent='IP Kopyala',1400);} catch {}
+          document.body.removeChild(ta);
+        }
+      }
+
+      const toggle = e.target.closest('[data-toggle]');
+      if (toggle) {
+        const id = toggle.getAttribute('data-toggle');
+        const list = $(id);
+        const show = !list.classList.contains('show');
+        list.classList.toggle('show', show);
+        toggle.setAttribute('aria-expanded', show ? 'true' : 'false');
+        toggle.innerHTML = '<span aria-hidden="true">' + (show ? '▾' : '▸') + '</span> ' + (show ? 'Oyuncu listesini gizle' : 'Oyuncu listesini göster');
+      }
+    });
+
+    $('refreshBtn').addEventListener('click', refreshAll);
+
+    // Init
+    renderSkeletonRows();
+    refreshAll();
+
+    // Auto refresh every 45s
+    setInterval(() => {
+      if (!document.hidden) loadStatuses();
+    }, 45000);
+    // Top15 less frequent
+    setInterval(() => {
+      if (!document.hidden) loadTop15();
+    }, 120000);
+  </script>
+</body>
+</html>
