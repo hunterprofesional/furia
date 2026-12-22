@@ -1,783 +1,966 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>FURIA Clan ASCII</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-<style>
-  /* Layout: tek sütun terminal sayfası. Hero'da yağmur + kayan ASCII başlık, altında kartlar ve konsol. */
-  :root {
-    --bg: #070b09;
-    --panel: #0d1411;
-    --line: #1e2d25;
-    --fg: #cfe0d2;
-    --dim: #7f9486;
-    --green: #4be08a;
-    --green-deep: #1f6b42;
-    --amber: #e0a526;
-    --red: #ff6b5b;
-    --mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, "Liberation Mono", monospace;
-    color-scheme: dark;
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--fg);
-    font: 400 15px/1.65 var(--mono);
-    padding-left: max(16px, env(safe-area-inset-left, 0px));
-    padding-right: max(16px, env(safe-area-inset-right, 0px));
-  }
-  a { color: inherit; }
-  .wrap { max-width: 980px; margin: 0 auto; }
-  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  pre { margin: 0; font-family: var(--mono); }
-
-  /* ---------- hero ---------- */
-  .hero { position: relative; padding: 28px 0 56px; border-bottom: 1px solid var(--line); overflow: hidden; }
-  .hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .3; pointer-events: none; }
-  .hero-in { position: relative; z-index: 1; }
-  nav ul { display: flex; flex-wrap: wrap; gap: 6px 22px; list-style: none; margin: 0 0 44px; padding: 0; }
-  nav a { text-decoration: none; color: var(--dim); font-size: 14px; }
-  nav a::before { content: "["; color: var(--green-deep); }
-  nav a::after { content: "]"; color: var(--green-deep); }
-  nav a:hover { color: var(--green); }
-
-  .banner {
-    font-size: min(26px, calc((100vw - 40px) / 22));
-    line-height: 1.02; letter-spacing: 0; white-space: pre;
-    color: var(--green); overflow: hidden;
-  }
-  .banner + .banner { margin-top: 2px; }
-  @supports ((-webkit-background-clip: text) or (background-clip: text)) {
-    .banner {
-      color: transparent;
-      background-image: linear-gradient(100deg, var(--green-deep) 0%, var(--green-deep) 38%, var(--amber) 50%, var(--green) 62%, var(--green-deep) 100%);
-      background-size: 260% 100%;
-      -webkit-background-clip: text; background-clip: text;
-      animation: sweep 4s linear infinite;
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FURIA CS 1.6 | Sunucu Durumu</title>
+  <meta name="description" content="Furia Community CS 1.6 sunucularının canlı durumu, oyuncu sayısı ve Top 15 sıralaması." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Teko:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b0d0b;
+      --bg2:#121612;
+      --panel:#151a15;
+      --panel2:#1a211a;
+      --line:#2a3528;
+      --line2:#3a4a36;
+      --text:#e8efe3;
+      --muted:#97a792;
+      --green:#8fd14a;
+      --green2:#b7ff5a;
+      --amber:#e8c35a;
+      --red:#ff6a5a;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+      --radius:10px;
     }
-    .banner.b2 { animation-delay: -1.1s; }
-  }
-  @keyframes sweep { from { background-position: 130% 0; } to { background-position: -130% 0; } }
-  .banner.glitch { transform: translateX(3px) skewX(-4deg); filter: drop-shadow(-3px 0 0 rgba(255,107,91,.7)) drop-shadow(3px 0 0 rgba(75,224,138,.6)); }
-  .banner.letters { display: flex; color: var(--green); background: none; animation: none; padding-top: 12px; overflow: visible; }
-  .banner .L { display: block; white-space: pre; animation: bob 1.5s ease-in-out infinite, hue 6s linear infinite; animation-delay: calc(var(--i) * -.17s), calc(var(--i) * -.55s); transition: translate .15s; cursor: default; }
-  .banner .L:hover { translate: 0 -14px; }
-  @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
-  @keyframes hue { 0%, 100% { color: #4be08a; } 33% { color: #e0a526; } 66% { color: #ff6b5b; } }
-
-  .hero::before { content: ""; position: absolute; left: 0; right: 0; top: -140px; height: 140px; pointer-events: none; z-index: 2; background: linear-gradient(to bottom, transparent, rgba(75,224,138,.09), transparent); animation: scan 6s linear infinite; }
-  .hero::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 2; background: repeating-linear-gradient(to bottom, rgba(255,255,255,.03) 0 1px, transparent 1px 3px); }
-  @keyframes scan { from { top: -140px; } to { top: 100%; } }
-
-  .status { display: flex; align-items: center; gap: 10px; margin: 14px 0 0; color: var(--green); font-size: 13px; letter-spacing: .14em; text-transform: uppercase; }
-  .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--green); animation: ping 1.4s ease-out infinite; }
-  @keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(75,224,138,.7); } 100% { box-shadow: 0 0 0 12px rgba(75,224,138,0); } }
-
-  .ip { animation: glow 2.6s ease-in-out infinite; }
-  @keyframes glow { 0%, 100% { border-color: var(--line); box-shadow: 0 0 0 rgba(75,224,138,0); } 50% { border-color: var(--green-deep); box-shadow: 0 0 14px rgba(75,224,138,.22); } }
-  .server { transition: transform .2s, border-color .2s; }
-  .server:hover { transform: translateY(-3px); border-color: var(--green-deep); }
-
-  .tag { margin: 26px 0 0; color: var(--amber); letter-spacing: .3em; font-size: 13px; text-transform: uppercase; }
-  .cur { display: inline-block; width: .6em; background: var(--green); color: transparent; animation: blink 1s steps(1) infinite; }
-  @keyframes blink { 50% { opacity: 0; } }
-  .lead { margin: 14px 0 28px; color: var(--dim); max-width: 60ch; font-size: 16px; }
-  .row { display: flex; flex-wrap: wrap; gap: 12px; }
-
-  .btn {
-    display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px;
-    border: 1px solid var(--line); border-radius: 2px; background: var(--panel); color: var(--fg);
-    font: 700 14px/1 var(--mono); text-decoration: none; cursor: pointer;
-  }
-  .btn:hover { border-color: var(--green); color: var(--green); }
-  .btn.primary { background: var(--green); border-color: var(--green); color: #04130a; }
-  .btn.primary:hover { background: #6df0a3; color: #04130a; }
-  .btn.small { padding: 8px 11px; font-size: 13px; }
-  .btn:focus-visible, a:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
-
-  /* ---------- akan ayraç ---------- */
-  .wave { overflow: hidden; white-space: nowrap; color: var(--green); opacity: .75; padding: 4px 0; line-height: 1.2; user-select: none; }
-  @keyframes slide { to { transform: translateX(-50%); } }
-
-  /* ---------- bölümler ---------- */
-  section.block { padding: 56px 0; border-bottom: 1px solid var(--line); }
-  h2, h3 { margin: 0; font-weight: 700; line-height: 1.2; }
-  h2 { font-size: clamp(24px, 5vw, 34px); margin-bottom: 8px; color: var(--fg); }
-  h2::before { content: "$ "; color: var(--green); }
-  h3 { font-size: 20px; }
-  .sub { color: var(--dim); margin: 0 0 30px; max-width: 62ch; }
-
-  .servers { display: flex; flex-wrap: wrap; gap: 20px; }
-  .server { flex: 1 1 380px; min-width: 0; background: var(--panel); border: 1px solid var(--line); padding: 22px; display: flex; flex-direction: column; gap: 14px; }
-  .server .kind { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--amber); }
-  .server p { margin: 0; color: var(--dim); }
-  .server .link { color: var(--amber); font-weight: 700; text-decoration: none; }
-  .server .link:hover { text-decoration: underline; }
-  .scene { color: var(--green); font-size: 13px; line-height: 1.15; white-space: pre; overflow: hidden; padding: 10px 0 2px; border-top: 1px dashed var(--line); border-bottom: 1px dashed var(--line); }
-  .scene.red { color: var(--red); }
-  .scene.cross { color: var(--amber); display: flex; justify-content: center; }
-  .ip { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--bg); border: 1px solid var(--line); padding: 8px 8px 8px 14px; margin-top: auto; }
-  .ip code { font: 15px var(--mono); color: var(--fg); min-width: 0; overflow-wrap: anywhere; }
-  .ip code b { color: var(--green); font-weight: 400; }
-  .ip code::after { content: "_"; color: var(--green); animation: blink 1s steps(1) infinite; margin-left: 2px; }
-
-  ol.steps { list-style: none; counter-reset: s; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 18px; }
-  ol.steps > li { counter-increment: s; display: flex; gap: 16px; min-width: 0; }
-  ol.steps > li > div { min-width: 0; }
-  ol.steps > li::before { content: "[" counter(s) "]"; flex: 0 0 auto; color: var(--amber); font-weight: 700; }
-  ol.steps strong { display: block; margin-bottom: 2px; }
-  ol.steps p { margin: 0; color: var(--dim); }
-  kbd, .inline { font: 13px var(--mono); background: var(--panel); border: 1px solid var(--line); border-radius: 2px; padding: 1px 6px; color: var(--green); overflow-wrap: anywhere; }
-
-  .term { margin-top: 30px; border: 1px solid var(--line); background: #050806; }
-  .term-bar { display: flex; gap: 8px; align-items: center; padding: 8px 14px; border-bottom: 1px solid var(--line); color: var(--dim); font-size: 12px; }
-  .term-bar i { width: 9px; height: 9px; border-radius: 50%; background: var(--line); display: inline-block; }
-  .term-bar i:nth-child(1) { background: var(--red); }
-  .term-bar i:nth-child(2) { background: var(--amber); }
-  .term-bar i:nth-child(3) { background: var(--green); }
-  .term pre { padding: 14px 16px; min-height: 8.2em; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--green); }
-  .term .out { color: var(--dim); }
-  .term .ok { color: var(--amber); }
-
-  .cfg { margin-top: 32px; border: 1px solid var(--line); overflow: hidden; }
-  .cfg + .cfg { margin-top: 16px; }
-  .cfg-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 10px 12px 10px 16px; background: var(--panel); border-bottom: 1px solid var(--line); }
-  .cfg-head .name { color: var(--green); font-weight: 700; }
-  .cfg-head .note { color: var(--dim); font-size: 13px; margin-left: 10px; }
-  .cfg pre { padding: 14px 16px; max-height: 300px; overflow: auto; font-size: 13px; line-height: 1.55; color: #b9cdbd; background: #050806; }
-
-  .keys { display: flex; flex-wrap: wrap; gap: 10px 28px; margin: 26px 0 0; padding: 0; list-style: none; color: var(--dim); font-size: 14px; }
-  .warn { margin-top: 26px; padding: 14px 16px; border: 1px dashed var(--amber); background: var(--panel); color: var(--dim); font-size: 14px; }
-  .warn strong { color: var(--amber); }
-
-  .socials { display: flex; flex-wrap: wrap; gap: 20px; }
-  .social { flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 6px; text-decoration: none; padding: 22px; border: 1px solid var(--line); background: var(--panel); position: relative; }
-  .social:hover { border-color: var(--green); }
-  .social:hover h3::after { content: " >>>"; color: var(--green); animation: blink .7s steps(1) infinite; }
-  .social .url { color: var(--amber); font-size: 14px; overflow-wrap: anywhere; }
-  .social span:last-child { color: var(--dim); font-size: 14px; }
-
-  footer { padding: 24px 0 36px; color: var(--dim); font-size: 13px; }
-  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
-  .ticker { overflow: hidden; white-space: nowrap; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--panel); color: var(--amber); font-size: 13px; padding: 7px 0; margin-bottom: 20px; }
-  .ticker .track { display: inline-block; animation: slide 28s linear infinite; }
-
-  .toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%) translateY(20px); background: var(--green); color: #04130a; padding: 9px 16px; font-weight: 700; font-size: 14px; opacity: 0; pointer-events: none; transition: .2s; }
-  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-
-  @media (max-width: 640px) {
-    .hero { padding-top: 20px; }
-    nav ul { margin-bottom: 30px; }
-    section.block { padding: 44px 0; }
-    .cfg-head .note { display: block; margin: 2px 0 0; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .banner, .banner .L, .ticker .track, .cur, .ip, .ip code::after, .dot, .hero::before { animation: none !important; }
-    .hero canvas { display: none; }
-  }
-</style>
-
-<header class="hero">
-  <canvas id="rain" aria-hidden="true"></canvas>
-  <div class="wrap hero-in">
-    <nav aria-label="Ana menü">
-      <ul>
-        <li><a href="#sunucular">Sunucular</a></li>
-        <li><a href="#baglan">Bağlan</a></li>
-        <li><a href="#config">Config</a></li>
-        <li><a href="#iletisim">Discord</a></li>
-      </ul>
-    </nav>
-    <h1 class="sr">FURIA Clan</h1>
-    <pre class="banner b1" id="b1" aria-hidden="true">███████╗██╗   ██╗██████╗ ██╗ █████╗
-██╔════╝██║   ██║██╔══██╗██║██╔══██╗
-█████╗  ██║   ██║██████╔╝██║███████║
-██╔══╝  ██║   ██║██╔══██╗██║██╔══██║
-██║     ╚██████╔╝██║  ██║██║██║  ██║
-╚═╝      ╚═════╝ ╚═╝  ╚═╝╚═╝╚═╝  ╚═╝</pre>
-    <pre class="banner b2" id="b2" aria-hidden="true"> ██████╗██╗      █████╗ ███╗   ██╗
-██╔════╝██║     ██╔══██╗████╗  ██║
-██║     ██║     ███████║██╔██╗ ██║
-██║     ██║     ██╔══██║██║╚██╗██║
-╚██████╗███████╗██║  ██║██║ ╚████║
- ╚═════╝╚══════╝╚═╝  ╚═╝╚═╝  ╚═══╝</pre>
-    <p class="tag">Counter-Strike 1.6 <span class="cur">_</span></p>
-    <p class="status"><span class="dot"></span><span>7/24 açık</span><span id="spin" aria-hidden="true">|</span></p>
-    <p class="lead">Zombie ve Pro Public olmak üzere iki sunucumuz 7/24 açık. IP'yi kopyala, konsola yaz, oyuna gir.</p>
-    <div class="row">
-      <a class="btn primary" href="#sunucular">Sunuculara bak</a>
-      <a class="btn" href="https://discord.gg/furiaclancs" target="_blank" rel="noopener">Discord'a katıl</a>
-    </div>
-  </div>
-</header>
-
-<div class="wave" aria-hidden="true">~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~</div>
-
-<main class="wrap">
-  <section class="block" id="sunucular">
-    <h2>Sunucular</h2>
-    <p class="sub">Hangi modu seviyorsan oraya gel. İkisinde de aynı ekip, aynı kurallar.</p>
-
-    <div class="servers">
-      <article class="server">
-        <span class="kind">Zombie Mod</span>
-        <h3>FURIA Zombie</h3>
-        <pre class="scene red" id="runner" aria-hidden="true">
-   (x_x)  (x_x)                      (^_^)
-  /|---  /|---                        /|\
-   / \    / \                         / \
-______________________________________________</pre>
-        <p>İnsanlar hayatta kalmaya çalışır, zombiler avlar. Kısa raundlar, bol aksiyon. Sunucunun kendi sitesi de var.</p>
-        <a class="link" href="https://furiazm.com" target="_blank" rel="noopener">furiazm.com &rarr;</a>
-        <div class="ip">
-          <code><b>connect</b> 95.173.173.155</code>
-          <button class="btn small" type="button" data-copy="connect 95.173.173.155">Kopyala</button>
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:"IBM Plex Sans", system-ui, -apple-system, sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(1200px 500px at 15% -10%, rgba(143,209,74,.18), transparent 60%),
+        radial-gradient(900px 400px at 85% 0%, rgba(232,195,90,.10), transparent 60%),
+        linear-gradient(180deg, #0a0d0a 0%, #0d110d 40%, #0a0d0a 100%);
+      min-height:100vh;
+      overflow-x:hidden;
+    }
+    body::before{
+      content:"";
+      position:fixed; inset:0;
+      background-image:
+        linear-gradient(rgba(143,209,74,.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(143,209,74,.025) 1px, transparent 1px);
+      background-size:32px 32px;
+      pointer-events:none;
+      mask-image:linear-gradient(180deg, rgba(0,0,0,.7), transparent 85%);
+    }
+    a{color:inherit}
+    .wrap{width:min(1180px, calc(100% - 40px)); margin:0 auto; position:relative;}
+    /* Header */
+    .topbar{
+      border-bottom:1px solid var(--line);
+      background:rgba(10,13,10,.82);
+      backdrop-filter: blur(8px);
+      position:sticky; top:0; z-index:20;
+    }
+    .topbar .wrap{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:16px; padding:14px 0;
+    }
+    .brand{
+      display:flex; align-items:center; gap:14px; text-decoration:none;
+    }
+    .brand-mark{
+      width:44px; height:44px; border-radius:8px;
+      background:linear-gradient(180deg, #2a3a24, #171f15);
+      border:1px solid var(--line2);
+      display:grid; place-items:center;
+      color:var(--green2);
+      font-family:"Teko", sans-serif;
+      font-size:28px; font-weight:700; line-height:1;
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
+    }
+    .brand-text{line-height:1}
+    .brand-name{
+      font-family:"Teko", sans-serif;
+      font-size:34px; font-weight:700; letter-spacing:.04em;
+      display:block; color:#f2f7ee;
+    }
+    .brand-name span{color:var(--green)}
+    .brand-sub{
+      font-size:11px; letter-spacing:.22em; text-transform:uppercase;
+      color:var(--muted); margin-top:4px; display:block;
+    }
+    .nav{display:flex; gap:10px; flex-wrap:wrap; align-items:center;}
+    .nav a{
+      text-decoration:none; color:#cfd9c9;
+      font-size:13px; font-weight:600; letter-spacing:.06em; text-transform:uppercase;
+      padding:10px 12px; border-radius:6px;
+      transition:all .18s ease;
+    }
+    .nav a:hover{color:var(--green2); background:rgba(143,209,74,.06);}
+    .nav .btn-discord{
+      background:rgba(143,209,74,.1);
+      border:1px solid rgba(143,209,74,.35);
+      color:var(--green2);
+      margin-left:6px;
+    }
+    .nav .btn-discord:hover{background:rgba(143,209,74,.18);}
+    /* Hero */
+    .hero{padding:56px 0 28px;}
+    .eyebrow{
+      display:inline-flex; align-items:center; gap:10px;
+      font-size:12px; font-weight:700; letter-spacing:.2em; text-transform:uppercase;
+      color:var(--green);
+      margin-bottom:16px;
+    }
+    .eyebrow::before{
+      content:""; width:28px; height:2px; background:var(--green); border-radius:2px;
+    }
+    h1{
+      font-family:"Teko", sans-serif;
+      font-size:clamp(48px, 8vw, 92px);
+      line-height:.9; margin:0;
+      font-weight:700; letter-spacing:.01em;
+      text-transform:uppercase;
+      color:#f3f8ef;
+      max-width:900px;
+    }
+    h1 .accent{color:var(--green); display:block;}
+    .hero p.lead{
+      margin:22px 0 0;
+      max-width:700px;
+      color:#b7c5b2;
+      font-size:17px;
+      line-height:1.75;
+    }
+    .hero-actions{margin-top:28px; display:flex; gap:12px; flex-wrap:wrap;}
+    .btn{
+      display:inline-flex; align-items:center; gap:10px;
+      padding:14px 22px;
+      font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase;
+      text-decoration:none; border-radius:6px; border:1px solid transparent;
+      transition:all .18s ease; cursor:pointer; font-family:inherit;
+    }
+    .btn-primary{
+      background:linear-gradient(180deg, #9cda56, #76b53a);
+      color:#14210e; border-color:#a6e26a;
+      box-shadow:0 6px 18px rgba(143,209,74,.2);
+    }
+    .btn-primary:hover{filter:brightness(1.06); transform:translateY(-1px);}
+    .btn-ghost{
+      background:rgba(255,255,255,.03);
+      border-color:var(--line2); color:#dbe5d6;
+    }
+    .btn-ghost:hover{border-color:#5a6e54; background:rgba(255,255,255,.06);}
+    .stats-strip{
+      margin-top:34px;
+      display:flex; gap:28px; flex-wrap:wrap;
+      padding-top:24px; border-top:1px solid var(--line);
+    }
+    .stat{min-width:120px;}
+    .stat .label{
+      font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted);
+      display:block; margin-bottom:6px;
+    }
+    .stat .value{
+      font-family:"Teko", sans-serif; font-size:38px; line-height:1;
+      color:#f0f6ec; font-weight:600;
+    }
+    .stat .value.green{color:var(--green2);}
+    /* Section */
+    .section{padding:26px 0 10px;}
+    .section-head{
+      display:flex; align-items:flex-end; justify-content:space-between;
+      gap:20px; flex-wrap:wrap; margin-bottom:20px;
+    }
+    .section-head h2{
+      font-family:"Teko", sans-serif;
+      font-size:clamp(34px, 5vw, 54px);
+      line-height:.95; margin:0;
+      text-transform:uppercase; font-weight:700;
+    }
+    .section-head h2 em{font-style:normal; color:var(--green);}
+    .section-head p{
+      margin:10px 0 0; color:var(--muted); max-width:620px; line-height:1.7; font-size:15px;
+    }
+    .live-badge{
+      display:inline-flex; align-items:center; gap:8px;
+      font-size:12px; font-weight:700; letter-spacing:.1em; text-transform:uppercase;
+      color:#b9c8b3; padding:10px 14px;
+      background:rgba(255,255,255,.03); border:1px solid var(--line); border-radius:6px;
+      white-space:nowrap;
+    }
+    .dot{
+      width:9px; height:9px; border-radius:50%; background:#5d6a5a;
+      box-shadow:0 0 0 4px rgba(93,106,90,.15);
+      flex-shrink:0;
+    }
+    .dot.on{background:#7dff6a; box-shadow:0 0 0 4px rgba(125,255,106,.12); animation:pulse 1.8s infinite;}
+    .dot.off{background:#ff7668; box-shadow:0 0 0 4px rgba(255,118,104,.12);}
+    @keyframes pulse{
+      0%{box-shadow:0 0 0 4px rgba(125,255,106,.12)}
+      50%{box-shadow:0 0 0 8px rgba(125,255,106,.06)}
+      100%{box-shadow:0 0 0 4px rgba(125,255,106,.12)}
+    }
+    /* Server cards */
+    .servers{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:20px;}
+    .server-card{
+      background:linear-gradient(180deg, #171d17, #131813);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      padding:24px;
+      box-shadow:var(--shadow);
+      position:relative;
+      overflow:hidden;
+      transition:border-color .2s ease, transform .2s ease;
+    }
+    .server-card:hover{border-color:#43523f; transform:translateY(-2px);}
+    .server-card::after{
+      content:"";
+      position:absolute; top:0; left:0; right:0; height:3px;
+      background:linear-gradient(90deg, var(--green), rgba(143,209,74,.1));
+      opacity:.9;
+    }
+    .server-card.alt::after{
+      background:linear-gradient(90deg, var(--amber), rgba(232,195,90,.1));
+    }
+    .card-top{
+      display:flex; align-items:flex-start; justify-content:space-between; gap:16px;
+      margin-bottom:20px;
+    }
+    .server-tag{
+      font-size:11px; font-weight:700; letter-spacing:.16em; text-transform:uppercase;
+      color:var(--muted); margin-bottom:8px; display:block;
+    }
+    .server-card h3{
+      font-family:"Teko", sans-serif;
+      font-size:42px; line-height:.95; margin:0;
+      text-transform:uppercase; font-weight:700;
+      letter-spacing:.01em;
+    }
+    .status-pill{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:8px 12px; border-radius:999px;
+      font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase;
+      background:#111611; border:1px solid #2d382b; color:#b9c8b3;
+      white-space:nowrap; flex-shrink:0;
+    }
+    .server-meta{
+      display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:12px;
+      margin-bottom:20px;
+    }
+    .meta-box{
+      background:rgba(0,0,0,.2);
+      border:1px solid #232c22;
+      border-radius:8px;
+      padding:14px 14px 12px;
+      min-width:0;
+    }
+    .meta-box .k{
+      display:block; font-size:10px; font-weight:700; letter-spacing:.14em;
+      text-transform:uppercase; color:#8e9d89; margin-bottom:8px;
+    }
+    .meta-box .v{
+      display:block; font-size:16px; font-weight:600; color:#edf3e9;
+      white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+    }
+    .meta-box .v.big{
+      font-family:"Teko", sans-serif; font-size:30px; line-height:1; font-weight:600;
+    }
+    .server-ip{
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+      padding:14px 16px;
+      background:#101510; border:1px solid #2a3429; border-radius:8px;
+      margin-bottom:16px;
+    }
+    .server-ip code{
+      font-family:"IBM Plex Sans", ui-monospace, monospace;
+      font-size:15px; color:#dce8d6; letter-spacing:.02em;
+      word-break:break-all;
+    }
+    .copy-btn{
+      background:transparent; border:1px solid #3a4738; color:#c9d7c3;
+      padding:8px 10px; border-radius:5px; font-size:11px; font-weight:700;
+      letter-spacing:.06em; text-transform:uppercase; cursor:pointer;
+      font-family:inherit; white-space:nowrap;
+    }
+    .copy-btn:hover{border-color:var(--green); color:var(--green2);}
+    .card-actions{display:flex; gap:10px; flex-wrap:wrap;}
+    .card-actions .btn{padding:12px 16px; font-size:12px;}
+    .btn-amber{
+      background:rgba(232,195,90,.1); border-color:rgba(232,195,90,.35); color:#f0d37a;
+    }
+    .btn-amber:hover{background:rgba(232,195,90,.16);}
+    .players-wrap{margin-top:18px; border-top:1px solid #232c22; padding-top:16px;}
+    .players-toggle{
+      background:none; border:none; color:#aebca8; font:inherit;
+      font-size:13px; font-weight:600; cursor:pointer; padding:0;
+      display:flex; align-items:center; gap:8px;
+    }
+    .players-toggle:hover{color:var(--green2);}
+    .players-list{
+      margin:12px 0 0; padding:0; list-style:none;
+      display:none; grid-template-columns:repeat(2, minmax(0,1fr)); gap:6px 14px;
+      max-height:220px; overflow:auto;
+    }
+    .players-list.show{display:grid;}
+    .players-list li{
+      font-size:13px; color:#c9d6c4; padding:6px 0;
+      border-bottom:1px solid #1d251c;
+      white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+    }
+    .players-list li span{color:#7f8e7a; margin-right:8px; font-size:11px;}
+    .updated-note{
+      margin-top:14px; font-size:12px; color:#7f8e7a;
+      min-height:18px;
+    }
+    /* Top15 */
+    .table-panel{
+      background:linear-gradient(180deg, #161c16, #121712);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      overflow:hidden;
+      box-shadow:var(--shadow);
+    }
+    .table-tools{
+      padding:18px 20px;
+      border-bottom:1px solid var(--line);
+      display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;
+      background:rgba(0,0,0,.15);
+    }
+    .table-tools .hint{color:var(--muted); font-size:14px; line-height:1.6;}
+    .table-tools .hint strong{color:#dce8d7;}
+    .refresh-btn{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:10px 14px; border-radius:6px;
+      background:#1a2219; border:1px solid #344132; color:#d8e4d3;
+      font:inherit; font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase;
+      cursor:pointer;
+    }
+    .refresh-btn:hover{border-color:var(--green); color:var(--green2);}
+    .table-wrap{overflow:auto;}
+    table{width:100%; border-collapse:collapse; min-width:720px;}
+    th, td{
+      padding:14px 16px; text-align:left;
+      border-bottom:1px solid #222a21;
+      font-size:14px;
+    }
+    th{
+      font-size:11px; font-weight:700; letter-spacing:.14em; text-transform:uppercase;
+      color:#93a28e; background:#111611;
+      position:sticky; top:0;
+    }
+    tbody tr:hover{background:rgba(143,209,74,.04);}
+    tbody tr:last-child td{border-bottom:none;}
+    .rank{
+      font-family:"Teko", sans-serif; font-size:24px; line-height:1;
+      color:#7f8f7a; font-weight:600; width:70px;
+    }
+    tr:nth-child(1) .rank{color:#f2cf63;}
+    tr:nth-child(2) .rank{color:#d7ddd9;}
+    tr:nth-child(3) .rank{color:#d29a6a;}
+    .player-name{font-weight:600; color:#eef4ea;}
+    .badge-rank{
+      display:inline-block; padding:5px 9px; border-radius:4px;
+      background:#1b231a; border:1px solid #2f3a2d;
+      color:#c3d1bd; font-size:12px; white-space:nowrap;
+    }
+    .num{font-variant-numeric:tabular-nums; color:#dce6d7;}
+    .kda{font-weight:700; color:var(--green2);}
+    .skeleton{
+      height:14px; width:100%; max-width:180px; border-radius:4px;
+      background:linear-gradient(90deg, #1a2119 25%, #232c22 37%, #1a2119 63%);
+      background-size:400% 100%; animation:shimmer 1.2s infinite;
+    }
+    @keyframes shimmer{0%{background-position:100% 0}100%{background-position:0 0}}
+    .table-foot{
+      padding:16px 20px; border-top:1px solid var(--line);
+      display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap;
+      font-size:13px; color:#869485; background:rgba(0,0,0,.12);
+    }
+    .table-foot a{color:var(--green); text-decoration:none; font-weight:600;}
+    .table-foot a:hover{text-decoration:underline;}
+    /* Footer */
+    footer{
+      padding:38px 0 46px; margin-top:36px;
+      border-top:1px solid var(--line);
+      color:#879585; font-size:14px;
+    }
+    .foot{display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; align-items:flex-start;}
+    .foot .brand-name{font-size:28px;}
+    .foot-links{display:flex; gap:10px 18px; flex-wrap:wrap;}
+    .foot-links a{color:#b8c6b2; text-decoration:none; font-weight:600;}
+    .foot-links a:hover{color:var(--green2);}
+    .foot small{display:block; margin-top:14px; color:#72806f; line-height:1.7; max-width:720px;}
+    /* Responsive */
+    @media (max-width: 980px){
+      .servers{grid-template-columns:1fr;}
+    }
+    @media (max-width: 720px){
+      .topbar .wrap{flex-direction:column; align-items:flex-start;}
+      .nav{width:100%;}
+      .nav a{padding:10px 8px;}
+      .hero{padding-top:38px;}
+      .server-meta{grid-template-columns:1fr;}
+      .server-ip{flex-direction:column; align-items:flex-start;}
+      .players-list{grid-template-columns:1fr;}
+      .hide-m{display:none;}
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="#ust">
+        <div class="brand-mark" aria-hidden="true">F</div>
+        <div class="brand-text">
+          <span class="brand-name"><span>FURIA</span> COMMUNITY</span>
+          <span class="brand-sub">Counter-Strike 1.6</span>
         </div>
-      </article>
+      </a>
+      <nav class="nav" aria-label="Ana menü">
+        <a href="#sunucular">Sunucular</a>
+        <a href="#top15">Top 15</a>
+        <a href="https://furiazm.com" target="_blank" rel="noopener">FuriaZM</a>
+        <a class="btn-discord" href="https://discord.gg/furiaclancs" target="_blank" rel="noopener">Discord</a>
+      </nav>
+    </div>
+  </header>
 
-      <article class="server">
-        <span class="kind">Pro Public</span>
-        <h3>FURIA Public</h3>
-        <pre class="scene cross" id="cross" aria-hidden="true">     |
-     |
- ----+----
-     |
-     |
-</pre>
-        <p>Klasik haritalar, düzgün oyuncular. Aim'ine güveniyorsan doğru yerdesin.</p>
-        <div class="ip">
-          <code><b>connect</b> 95.173.173.51</code>
-          <button class="btn small" type="button" data-copy="connect 95.173.173.51">Kopyala</button>
+  <main id="ust">
+    <section class="hero">
+      <div class="wrap">
+        <div class="eyebrow">Türkiye CS 1.6 Topluluğu</div>
+        <h1>Sunucu Durumu <span class="accent">Canlı.</span></h1>
+        <p class="lead">
+          Furia Community CS 1.6 sunucularını buradan takip et. Hangi sunucu açık, kaç kişi oynuyor, hangi harita dönüyor ve Top 15 sıralaması nasıl; hepsi tek sayfada.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#sunucular">Sunuculara Bak</a>
+          <a class="btn btn-ghost" href="#top15">Top 15 Sıralama</a>
         </div>
-      </article>
-    </div>
-  </section>
 
-  <div class="wave" aria-hidden="true">~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~</div>
-  <section class="block" id="baglan">
-    <h2>Sunucuya nasıl girilir?</h2>
-    <p class="sub">Sunucu listesinde aramana gerek yok, konsoldan direkt bağlanabilirsin.</p>
-    <ol class="steps">
-      <li><div><strong>Oyunu aç</strong><p>Counter-Strike 1.6'yı başlat, ana menüde bekle.</p></div></li>
-      <li><div><strong>Konsolu aç</strong><p>Klavyede <kbd>~</kbd> tuşuna bas (ESC'nin altındaki tuş, Türkçe klavyede <kbd>"</kbd> tuşu).</p></div></li>
-      <li><div><strong>Bağlan komutunu yaz</strong><p>Zombie için <span class="inline">connect 95.173.173.155</span>, Pro Public için <span class="inline">connect 95.173.173.51</span> yazıp <kbd>Enter</kbd>'a bas.</p></div></li>
-    </ol>
-
-    <div class="term" aria-hidden="true">
-      <div class="term-bar"><i></i><i></i><i></i><span>konsol</span></div>
-      <pre id="term"><span id="t-line">connect 95.173.173.155</span><span class="cur">_</span>
-<span class="out" id="t-out"></span></pre>
-    </div>
-  </section>
-
-  <div class="wave" aria-hidden="true">~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~</div>
-  <section class="block" id="config">
-    <h2>Hunter config</h2>
-    <p class="sub">Benim oyunda kullandığım ayarlar. Üç dosyadan oluşuyor, üçünü de aynı klasöre atman lazım.</p>
-
-    <ol class="steps">
-      <li><div><strong>Oyun klasörünü bul</strong><p>Masaüstündeki Counter-Strike 1.6 kısayoluna sağ tıkla, <b>Dosya konumunu aç</b>'a bas.</p></div></li>
-      <li><div><strong>cstrike klasörüne gir</strong><p>Açılan klasörde <span class="inline">cstrike</span> klasörünü bulup içine gir.</p></div></li>
-      <li><div><strong>Dosyaları at</strong><p>Aşağıdaki <span class="inline">hunter.cfg</span>, <span class="inline">bgs1.cfg</span> ve <span class="inline">bgs2.cfg</span> kodlarını kopyalayıp aynı adlarla cstrike klasörüne kaydet.</p></div></li>
-      <li><div><strong>Oyunda çalıştır</strong><p>Oyuna gir, konsolu aç ve <span class="inline">exec hunter.cfg</span> yazıp <kbd>Enter</kbd>'a bas.</p></div></li>
-    </ol>
-
-    <div class="warn">
-      <strong>Dosya olarak kaydetmek için:</strong> cstrike klasöründe boş yere sağ tık &rarr; Yeni &rarr; Metin Belgesi oluştur. Aşağıdaki kodu kopyalayıp içine yapıştır, kaydet ve dosyanın adını <span class="inline">hunter.cfg</span> yap. Sonunda <span class="inline">.txt</span> kalmamasına dikkat et; görünmüyorsa klasörde Görünüm &rarr; Dosya adı uzantıları'nı aç.
-    </div>
-
-    <div class="cfg">
-      <div class="cfg-head">
-        <div><span class="name">hunter.cfg</span><span class="note">Ana ayarlar</span></div>
-        <button class="btn small primary" type="button" data-copy-target="cfg-hunter">Kodu kopyala</button>
+        <div class="stats-strip" aria-label="Özet">
+          <div class="stat">
+            <span class="label">Sunucu</span>
+            <div class="value">2</div>
+          </div>
+          <div class="stat">
+            <span class="label">Toplam Oyuncu</span>
+            <div class="value green" id="totalPlayers">-</div>
+          </div>
+          <div class="stat">
+            <span class="label">Aktif Sunucu</span>
+            <div class="value" id="onlineServers">-</div>
+          </div>
+          <div class="stat">
+            <span class="label">Son Kontrol</span>
+            <div class="value" id="lastCheck" style="font-size:28px;">-</div>
+          </div>
+        </div>
       </div>
-      <pre id="cfg-hunter">unbindall
-bind "TAB" "+showscores"
-bind "ENTER" "+attack"
-bind "ESCAPE" "cancelselect"
-bind "SPACE" "+jump"
-bind "'" "+moveup"
-bind "+" "sizeup"
-bind "," "buyammo1"
-bind "-" "sizedown"
-bind "." "buyammo2"
-bind "/" "+movedown"
-bind "0" "slot10"
-bind "1" "slot1"
-bind "2" "slot2"
-bind "3" "slot3"
-bind "4" "slot4"
-bind "5" "slot5"
-bind "6" "slot6"
-bind "7" "slot7"
-bind "8" "slot8"
-bind "9" "slot9"
-bind ";" "+mlook"
-bind "=" "sizeup"
-bind "[" "invprev"
-bind "]" "invnext"
-bind "`" "toggleconsole"
-bind "a" "+moveleft"
-bind "b" "buy"
-bind "c" "hud_draw 1;cl_min_t 8"
-bind "d" "+moveright"
-bind "e" "+use"
-bind "f" "+setlaser"
-bind "g" "drop"
-bind "h" "+commandmenu"
-bind "i" "showbriefing"
-bind "k" "+voicerecord"
-bind "l" "kill"
-bind "m" "chooseteam"
-bind "n" "say /jbmenu"
-bind "o" "exec bgs1.cfg"
-bind "p" "exec bgs2.cfg"
-bind "q" "lastinv"
-bind "r" "+reload"
-bind "s" "+back"
-bind "t" "+dellaser"
-bind "u" "messagemode2"
-bind "v" "stopsound"
-bind "w" "+forward"
-bind "x" "hud_draw 0;cl_min_t 11"
-bind "y" "messagemode"
-bind "z" "say /redbull"
-bind "~" "toggleconsole"
-bind "UPARROW" "+forward"
-bind "DOWNARROW" "+back"
-bind "LEFTARROW" "+left"
-bind "RIGHTARROW" "+right"
-bind "ALT" "+strafe"
-bind "CTRL" "+duck"
-bind "SHIFT" "+speed"
-bind "F1" "autobuy"
-bind "F2" "rebuy"
-bind "F5" "snapshot"
-bind "F10" "quit prompt"
-bind "INS" "+klook"
-bind "PGDN" "+lookdown"
-bind "PGUP" "+lookup"
-bind "END" "force_centerview"
-bind "MWHEELDOWN" "+jump"
-bind "MWHEELUP" "+duck"
-bind "MOUSE1" "+attack"
-bind "MOUSE2" "+attack2"
-bind "MOUSE4" "aaaa"
-bind "MOUSE5" "aaaa"
-bind "PAUSE" "pause"
-_cl_autowepswitch "1"
-_snd_mixahead "0.1"
-ati_npatch "1.0"
-bgmvolume "1.000000"
-bottomcolor "6"
-brightness "3"
-cl_allowdownload "1"
-cl_allowupload "1"
-cl_backspeed "9999"
-cl_bob "0"
-cl_cmdbackup "2"
-cl_cmdrate "105"
-cl_corpsestay "0.000000"
-cl_crosshair_color "50 250 50"
-cl_crosshair_size "small"
-cl_crosshair_translucent "0"
-cl_dlmax "128"
-cl_download_ingame "1"
-cl_dynamiccrosshair "0"
-cl_filterstuffcmd "1"
-cl_forwardspeed "9999"
-cl_himodels "0"
-cl_idealpitchscale "0.8"
-cl_lc "1"
-cl_logocolor "#Valve_Orange"
-cl_logofile "lambda"
-cl_lw "1"
-cl_min_ct "1"
-cl_min_t "1"
-cl_minmodels "1"
-cl_mousegrab "1"
-cl_radartype "0"
-cl_righthand "1"
-cl_shadows "1"
-cl_showfps "0"
-cl_sidespeed "9999"
-cl_smoothtime "0.1"
-cl_timeout "999999"
-cl_updaterate "102"
-cl_vsmoothing "0"
-cl_weather "0"
-con_color "250 250 250"
-con_mono "0"
-console "1.000000"
-sys_ticrate "10000"
-v_dark "0"
-crosshair "1"
-default_fov "90"
-ex_interp "0.008"
-fastsprites "0"
-fps_max "999"
-fps_override "1"
-gamma "3"
-gl_ansio "0"
-gl_dither "1"
-gl_flipmatrix "0"
-gl_fog "1"
-gl_keeptjunctions "1"
-gl_lightholes "1"
-gl_max_size "256"
-gl_monolights "0"
-gl_overbright "0"
-gl_picmip "0"
-gl_polyoffset "4"
-gl_round_down "3"
-gl_spriteblend "1"
-gl_texturemode "GL_LINEAR_MIPMAP_NEAREST"
-gl_vsync "0"
-gl_wateramp "0"
-graphheight "64.0"
-hisound "1"
-hpk_maxsize "4"
-hud_capturemouse "1"
-hud_centerid "0"
-hud_deathnotice_time "6"
-hud_draw "1"
-hud_fastswitch "1"
-hud_saytext_internal "1"
-hud_takesshots "0"
-joystick "0"
-lookspring "0.000000"
-lookstrafe "0.000000"
-m_customaccel "0"
-m_customaccel_exponent "1"
-m_customaccel_max "0"
-m_customaccel_scale "0.04"
-m_filter "1"
-m_forward "1"
-m_mousethread_sleep "0"
-m_pitch "0.022"
-m_rawinput "1"
-m_side "0.8"
-m_yaw "0.031"
-max_shells "0.000000"
-max_smokepuffs "0.000000"
-model "gordon"
-MP3FadeTime "2.0"
-MP3Volume "0.260000"
-mp_decals "0.000000"
-name "yt Hunter_Professional"
-net_graph "0"
-net_graphpos "1"
-net_scale "5"
-r_detailtextures "0"
-rate "100000"
-room_off "0"
-scoreboard_shortheaders "0"
-scoreboard_showavatars "1"
-scoreboard_showhealth "1"
-scoreboard_showmoney "1"
-sensitivity "7"
-skin "3c09ad0a10"
-sp_decals "4096"
-gl_zmax "9999"
-spec_autodirector_internal "1"
-spec_drawcone_internal "1"
-spec_drawnames_internal "1"
-spec_drawstatus_internal "1"
-spec_mode_internal "2"
-spec_pip "0"
-suitvolume "0.250000"
-sv_aim "1"
-sv_voiceenable "1"
-team ""
-topcolor "30"
-viewsize "110"
-violence_ablood "1"
-violence_agibs "1"
-violence_hblood "1"
-violence_hgibs "1"
-voice_enable "1"
-voice_forcemicrecord "1"
-voice_modenable "1"
-voice_scale "3"
-volume "0.07"
-r_mmx "1"
-r_dynamic "0"
-zoom_sensitivity_ratio "1.2"
-setinfo "_vgui_menus" "1"
-setinfo "_ah" "1"
-+mlook</pre>
-    </div>
+    </section>
 
-    <div class="cfg">
-      <div class="cfg-head">
-        <div><span class="name">bgs1.cfg</span><span class="note">O tuşu: bhop zıplama</span></div>
-        <button class="btn small primary" type="button" data-copy-target="cfg-bgs1">Kodu kopyala</button>
+    <section class="section" id="sunucular">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Sunucular</div>
+            <h2>Oyuna <em>Bağlan</em></h2>
+            <p>Canlı durum OyunYoneticisi sunucu verisinden çekilir. "Oyuna Gir" butonu Steam üzerinden bağlanır; Steam yoksa IP adresini kopyalayıp konsola <code style="color:#d7e6cc">connect IP:PORT</code> yazabilirsin.</p>
+          </div>
+          <div class="live-badge" id="globalLiveBadge">
+            <span class="dot" id="globalDot"></span>
+            <span id="globalLiveText">Durum kontrol ediliyor</span>
+          </div>
+        </div>
+
+        <div class="servers">
+          <!-- Server 1 -->
+          <article class="server-card" id="card-155">
+            <div class="card-top">
+              <div>
+                <span class="server-tag">Zombie Plague #1</span>
+                <h3 id="name-155">FURIA ZOMBIE PLAGUE</h3>
+              </div>
+              <div class="status-pill">
+                <span class="dot" id="dot-155"></span>
+                <span id="pill-155">Kontrol</span>
+              </div>
+            </div>
+
+            <div class="server-meta">
+              <div class="meta-box">
+                <span class="k">Durum</span>
+                <span class="v" id="status-155">Bekleniyor</span>
+              </div>
+              <div class="meta-box">
+                <span class="k">Oyuncu</span>
+                <span class="v big" id="players-155">- / -</span>
+              </div>
+              <div class="meta-box">
+                <span class="k">Harita</span>
+                <span class="v" id="map-155" title="-">-</span>
+              </div>
+            </div>
+
+            <div class="server-ip">
+              <code id="ip-155">95.173.173.155:27015</code>
+              <button class="copy-btn" data-copy="95.173.173.155:27015">IP Kopyala</button>
+            </div>
+
+            <div class="card-actions">
+              <a class="btn btn-primary" href="steam://connect/95.173.173.155:27015">Oyuna Gir</a>
+              <a class="btn btn-ghost" href="https://furiazm.com/community-server.html?mode=plague" target="_blank" rel="noopener">Sunucu Sayfası</a>
+            </div>
+
+            <div class="players-wrap">
+              <button class="players-toggle" data-toggle="plist-155" aria-expanded="false">
+                <span aria-hidden="true">▸</span> Oyuncu listesini göster
+              </button>
+              <ul class="players-list" id="plist-155" aria-label="Zombie Plague oyuncu listesi"></ul>
+            </div>
+            <div class="updated-note" id="updated-155"></div>
+          </article>
+
+          <!-- Server 2 -->
+          <article class="server-card alt" id="card-154">
+            <div class="card-top">
+              <div>
+                <span class="server-tag">Zombie Escape #2</span>
+                <h3 id="name-154">FURIA ZOMBIE ESCAPE</h3>
+              </div>
+              <div class="status-pill">
+                <span class="dot" id="dot-154"></span>
+                <span id="pill-154">Kontrol</span>
+              </div>
+            </div>
+
+            <div class="server-meta">
+              <div class="meta-box">
+                <span class="k">Durum</span>
+                <span class="v" id="status-154">Bekleniyor</span>
+              </div>
+              <div class="meta-box">
+                <span class="k">Oyuncu</span>
+                <span class="v big" id="players-154">- / -</span>
+              </div>
+              <div class="meta-box">
+                <span class="k">Harita</span>
+                <span class="v" id="map-154" title="-">-</span>
+              </div>
+            </div>
+
+            <div class="server-ip">
+              <code id="ip-154">95.173.173.154:27015</code>
+              <button class="copy-btn" data-copy="95.173.173.154:27015">IP Kopyala</button>
+            </div>
+
+            <div class="card-actions">
+              <a class="btn btn-primary" href="steam://connect/95.173.173.154:27015">Oyuna Gir</a>
+              <a class="btn btn-ghost btn-amber" href="https://furiazm.com/community-server.html?mode=escape" target="_blank" rel="noopener">Sunucu Sayfası</a>
+            </div>
+
+            <div class="players-wrap">
+              <button class="players-toggle" data-toggle="plist-154" aria-expanded="false">
+                <span aria-hidden="true">▸</span> Oyuncu listesini göster
+              </button>
+              <ul class="players-list" id="plist-154" aria-label="Zombie Escape oyuncu listesi"></ul>
+            </div>
+            <div class="updated-note" id="updated-154"></div>
+          </article>
+        </div>
       </div>
-      <pre id="cfg-bgs1">bind "SPACE" "-jump;wait;+jump"</pre>
-    </div>
+    </section>
+    <section class="section" id="top15" style="padding-top:44px;">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Zombie Plague Sıralama</div>
+            <h2>İz Bırakan <em>Oyuncular</em></h2>
+            <p>Bu tablo FuriaZM Zombie Plague sunucusunun Top 15 sıralamasını gösterir. Veriler otomatik yenilenir.</p>
+          </div>
+        </div>
 
-    <div class="cfg">
-      <div class="cfg-head">
-        <div><span class="name">bgs2.cfg</span><span class="note">P tuşu: normal zıplama</span></div>
-        <button class="btn small primary" type="button" data-copy-target="cfg-bgs2">Kodu kopyala</button>
+        <div class="table-panel">
+          <div class="table-tools">
+            <div class="hint">
+              <strong id="rankingLabel">Sıralama yükleniyor...</strong>
+              <div id="rankingMeta" style="margin-top:4px; font-size:12px; color:#7f8e7a;"></div>
+            </div>
+            <button class="refresh-btn" id="refreshBtn" type="button" title="Durumları ve tabloyu yenile">
+              <span aria-hidden="true">↻</span> Yenile
+            </button>
+          </div>
+          <div class="table-wrap">
+            <table aria-label="Top 15 oyuncu sıralaması">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Oyuncu</th>
+                  <th>Rütbe</th>
+                  <th>Zombi Öldürme</th>
+                  <th>Enfekte</th>
+                  <th>KDA</th>
+                </tr>
+              </thead>
+              <tbody id="top15Body">
+                <!-- filled by JS -->
+              </tbody>
+            </table>
+          </div>
+          <div class="table-foot">
+            <span id="rankingFoot">Kaynak: furiazm.com/api/top15.php</span>
+            <a href="https://furiazm.com/#top15" target="_blank" rel="noopener">FuriaZM'de gör →</a>
+          </div>
+        </div>
       </div>
-      <pre id="cfg-bgs2">-jump
-bind "SPACE" "+jump"</pre>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <div>
+        <div class="brand-name" style="font-family:'Teko',sans-serif; font-weight:700; letter-spacing:.04em;"><span style="color:var(--green)">FURIA</span> COMMUNITY</div>
+        <small>
+          Bu sayfa Furia Community CS 1.6 sunucularının canlı durumunu göstermek için hazırlanmıştır.
+          Sunucu durum verisi OyunYoneticisi üzerinden, Top 15 verisi FuriaZM API üzerinden alınır.
+        </small>
+      </div>
+      <div class="foot-links">
+        <a href="https://furiazm.com" target="_blank" rel="noopener">furiazm.com</a>
+        <a href="https://discord.gg/furiaclancs" target="_blank" rel="noopener">Discord</a>
+        <a href="https://www.instagram.com/furiazm" target="_blank" rel="noopener">Instagram</a>
+      </div>
     </div>
+  </footer>
+  <script>
+    // --- Config ---
+    const SERVERS = [
+      { id: '155', ip: '95.173.173.155', port: '27015', label: 'Zombie Plague' },
+      { id: '154', ip: '95.173.173.154', port: '27015', label: 'Zombie Escape' }
+    ];
 
-    <ul class="keys">
-      <li><kbd>O</kbd> bhop açık</li>
-      <li><kbd>P</kbd> normal zıplama</li>
-      <li><kbd>C</kbd> / <kbd>X</kbd> HUD aç / kapat</li>
-      <li><kbd>V</kbd> sesleri durdur</li>
-    </ul>
-  </section>
+    // Use local /api proxy on Vercel (same-origin) to avoid CORS issues.
+    // Falls back to public sources when opened as a plain file.
+    const IS_FILE = location.protocol === 'file:';
+    const STATUS_API = (ip, port) => IS_FILE
+      ? `http://tracker.oyunyoneticisi.com/api.php?ip=${encodeURIComponent(ip)}&port=${encodeURIComponent(port)}`
+      : `/api/status?ip=${encodeURIComponent(ip)}&port=${encodeURIComponent(port)}`;
+    const TOP15_API = () => IS_FILE
+      ? 'https://furiazm.com/api/top15.php'
+      : '/api/top15';
 
-  <div class="wave" aria-hidden="true">~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~</div>
-  <section class="block" id="iletisim" style="border-bottom:0">
-    <h2>Bizi takip et</h2>
-    <p class="sub">Duyurular, etkinlikler ve clan alımları Discord'da. Oyun videoları YouTube'da.</p>
-    <div class="socials">
-      <a class="social" href="https://discord.gg/furiaclancs" target="_blank" rel="noopener">
-        <h3>Discord</h3>
-        <span class="url">discord.gg/furiaclancs</span>
-        <span>Sunucuya katıl, ekiple tanış.</span>
-      </a>
-      <a class="social" href="https://www.youtube.com/@Hunter_Professional" target="_blank" rel="noopener">
-        <h3>YouTube</h3>
-        <span class="url">@Hunter_Professional</span>
-        <span>Maç kayıtları ve sunucu videoları.</span>
-      </a>
-    </div>
-  </section>
-</main>
+    const $ = (id) => document.getElementById(id);
 
-<footer>
-  <div class="ticker" aria-hidden="true"><div class="track"><span id="tk1"></span><span id="tk2"></span></div></div>
-  <div class="wrap">
-    <span>FURIA Clan &middot; CS 1.6</span>
-    <span>Zombie 95.173.173.155 &middot; Public 95.173.173.51</span>
-  </div>
-</footer>
-
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-<script>
-(function () {
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var $ = function (id) { return document.getElementById(id); };
-
-  /* ---- akan ayraç ve alt şerit ---- */
-  var tick = new Array(9).join('  ◆  ZOMBIE connect 95.173.173.155  ◆  PUBLIC connect 95.173.173.51');
-  $('tk1').textContent = tick; $('tk2').textContent = tick;
-
-  /* ---- kopyala ---- */
-  var toast = $('toast'), timer;
-  function show(msg) {
-    toast.textContent = msg; toast.classList.add('show');
-    clearTimeout(timer); timer = setTimeout(function () { toast.classList.remove('show'); }, 1800);
-  }
-  function fallbackCopy(text) {
-    var ta = document.createElement('textarea');
-    ta.value = text; ta.setAttribute('readonly', '');
-    ta.style.position = 'fixed'; ta.style.opacity = '0';
-    document.body.appendChild(ta); ta.select();
-    try { document.execCommand('copy'); } catch (e) {}
-    document.body.removeChild(ta);
-  }
-  function copy(text) {
-    if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(text).catch(function () { fallbackCopy(text); });
-    } else { fallbackCopy(text); }
-    show('Kopyalandı');
-  }
-  document.addEventListener('click', function (e) {
-    var btn = e.target.closest('[data-copy], [data-copy-target]');
-    if (!btn) return;
-    var text = btn.getAttribute('data-copy');
-    if (!text) { var el = $(btn.getAttribute('data-copy-target')); text = el ? el.textContent : ''; }
-    if (text) copy(text);
-  });
-
-  if (reduce) return;
-
-  function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
-  function putStr(row, x, s) { for (var i = 0; i < s.length; i++) { var xx = x + i; if (xx >= 0 && xx < row.length && s[i] !== ' ') row[xx] = s[i]; } }
-
-  /* ---- başlık: harf harf zıplayan, renk değiştiren ---- */
-  function letters(pre, widths, offset) {
-    var lines = pre.textContent.split('\n'), x = 0;
-    pre.textContent = ''; pre.classList.add('letters');
-    widths.forEach(function (w, i) {
-      var s = document.createElement('span'); s.className = 'L';
-      s.style.setProperty('--i', i + offset);
-      s.textContent = lines.map(function (l) { return l.slice(x, x + w).padEnd(w, ' '); }).join('\n');
-      pre.appendChild(s); x += w;
-    });
-  }
-  letters($('b1'), [8, 9, 8, 3, 8], 0);
-  letters($('b2'), [8, 8, 8, 10], 5);
-
-  var b1 = $('b1'), b2 = $('b2');
-  setInterval(function () {
-    var b = Math.random() > .5 ? b1 : b2;
-    b.classList.add('glitch');
-    setTimeout(function () { b.classList.remove('glitch'); }, 140);
-  }, 3200);
-
-  /* ---- dönen işaret ---- */
-  var spin = $('spin'), si = 0;
-  setInterval(function () { spin.textContent = '|/-\\'[si++ % 4]; }, 110);
-
-  /* ---- yağan karakterler ---- */
-  var cv = $('rain'), cx = cv.getContext('2d'), fs = 13, drops = [], W = 0, H = 0;
-  var glyphs = 'FURIA01<>/\\|+*#=~'.split('');
-  function size() {
-    var r = cv.parentElement.getBoundingClientRect();
-    W = cv.width = Math.max(1, Math.floor(r.width)); H = cv.height = Math.max(1, Math.floor(r.height));
-    drops = []; for (var i = 0; i < Math.ceil(W / fs); i++) drops.push(Math.random() * H / fs);
-    cx.fillStyle = '#070b09'; cx.fillRect(0, 0, W, H);
-  }
-  size(); window.addEventListener('resize', size);
-  setInterval(function () {
-    if (document.hidden) return;
-    cx.fillStyle = 'rgba(7,11,9,0.13)'; cx.fillRect(0, 0, W, H);
-    cx.font = fs + 'px monospace';
-    for (var i = 0; i < drops.length; i++) {
-      cx.fillStyle = Math.random() > 0.95 ? '#e0a526' : '#2f9a5f';
-      cx.fillText(glyphs[(Math.random() * glyphs.length) | 0], i * fs, drops[i] * fs);
-      if (drops[i] * fs > H && Math.random() > 0.97) drops[i] = 0;
-      drops[i] += 1;
+    function esc(s) {
+      return String(s ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
     }
-  }, 55);
 
-  /* ---- dalgalanan ayraçlar ---- */
-  var waves = document.querySelectorAll('.wave'), lv = "_.-~'^", wt = 0;
-  setInterval(function () {
-    if (document.hidden) return; wt++;
-    var s = '';
-    for (var i = 0; i < 170; i++) {
-      var v = Math.sin(i * .33 + wt * .35) + Math.sin(i * .12 - wt * .21);
-      s += lv[Math.min(5, Math.max(0, Math.floor((v + 2) / 4 * 6)))];
+    function setDot(id, state) {
+      const el = $(id);
+      el.className = 'dot ' + (state || '');
     }
-    for (var k = 0; k < waves.length; k++) waves[k].textContent = s;
-  }, 80);
 
-  /* ---- başlıklar görününce harf karıştırarak açılır ---- */
-  function scramble(el) {
-    var txt = el.textContent, n = 0, chars = '#%&*+=<>/\\|01';
-    var iv = setInterval(function () {
-      n++; var out = '';
-      for (var i = 0; i < txt.length; i++) out += (txt[i] === ' ' || i < n * txt.length / 14) ? txt[i] : chars[(Math.random() * chars.length) | 0];
-      el.textContent = out;
-      if (n >= 14) { clearInterval(iv); el.textContent = txt; }
-    }, 40);
-  }
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); scramble(e.target); } });
-    }, { threshold: .8 });
-    Array.prototype.forEach.call(document.querySelectorAll('h2'), function (h) { io.observe(h); });
-  }
-
-  /* ---- zombi sahnesi: koşan insan, mermiler, kayan zemin ---- */
-  var RW = 46, HX = 34, t = 0;
-  var human = [['(^_^)', ' /|\\ ', ' / \\ '], ['(^_^)', ' /|\\ ', '  |  ']];
-  var zomb = [['(x_x)', '/|---', ' / \\ '], ['(x_x)', '/|---', ' | | ']];
-  var zhit = ['(X_X)', '/|---', ' * * '];
-  var zs = [{ x: 14, h: 0 }, { x: 5, h: 0 }], bullets = [], sparks = [], stars = [];
-  for (var q = 0; q < 9; q++) stars.push({ x: Math.random() * RW });
-  function put(buf, spr, x) {
-    for (var r = 0; r < 3; r++) for (var c = 0; c < spr[r].length; c++) {
-      var xx = x + c; if (xx < 0 || xx >= RW || spr[r][c] === ' ') continue;
-      buf[r + 1][xx] = spr[r][c];
+    function fmtTime(iso) {
+      if (!iso) return '';
+      try {
+        const d = new Date(iso);
+        if (isNaN(d.getTime())) return iso;
+        return d.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      } catch { return iso; }
     }
-  }
-  var P = "____.___|___,____'___-__";
-  setInterval(function () {
-    if (document.hidden) return;
-    t++;
-    var f = (t >> 1) & 1;
-    var buf = [0, 1, 2, 3].map(function () { return new Array(RW).fill(' '); });
-    stars.forEach(function (s) { s.x -= .12; if (s.x < 0) s.x += RW; buf[0][Math.floor(s.x)] = Math.random() > .85 ? '*' : '.'; });
-    putStr(buf[0], 40, '(o)');
-    var bx = Math.floor(RW - ((t * .6) % (RW + 8)));
-    putStr(buf[0], bx, t % 4 < 2 ? '^v^' : 'v^v');
 
-    zs.forEach(function (z, i) {
-      if (z.h > 0) z.h--; else z.x += .4;
-      var lim = i === 0 ? HX - 8 : zs[0].x - 7;
-      if (z.x > lim) z.x = lim;
-      if (z.x < -4) z.x = -4;
-    });
-    if (t % 11 === 0) bullets.push({ x: HX - 1 });
-    bullets = bullets.filter(function (b) {
-      b.x -= 3;
-      for (var i = 0; i < zs.length; i++) {
-        var z = zs[i];
-        if (b.x <= z.x + 4 && b.x >= z.x - 2) { z.h = 6; z.x -= 3; sparks.push({ x: b.x, l: 4 }); return false; }
+    function normalizeStatus(payload) {
+      // Supports our /api/status (OyunYoneticisi tracker shape) and the furiazm status shape.
+      if (!payload) return null;
+
+      // OyunYoneticisi tracker: { success, server:{status,name,map,players,playersmax,...}, players:[{name,score,time}] }
+      if (payload.server && typeof payload.server === 'object') {
+        const s = payload.server;
+        const online = s.status === 'online';
+        return {
+          online,
+          name: s.name || '',
+          map: s.map || '-',
+          players: Number(s.players ?? 0),
+          maxPlayers: Number(s.playersmax ?? 0),
+          playerList: Array.isArray(payload.players) ? payload.players.map(p => ({ name: p.name, score: p.score, time: p.time })) : [],
+          checkedAt: payload.timestamp ? new Date(payload.timestamp * 1000).toISOString() : null,
+          source: 'OyunYoneticisi'
+        };
       }
-      return b.x > 0;
+
+      // furiazm.com/api/server_status.php: { online, name, map, players, max_players, player_list, checked_at }
+      if (typeof payload.online === 'boolean' || payload.players !== undefined) {
+        return {
+          online: !!payload.online,
+          name: payload.name || '',
+          map: payload.map || '-',
+          players: Number(payload.players ?? 0),
+          maxPlayers: Number(payload.max_players ?? 0),
+          playerList: Array.isArray(payload.player_list) ? payload.player_list.map(p => ({ name: p.name, score: p.score, time: p.time })) : [],
+          checkedAt: payload.checked_at || null,
+          source: payload.source || 'furiazm'
+        };
+      }
+      return null;
+    }
+
+    async function fetchStatus(server) {
+      const ctrl = new AbortController();
+      const t = setTimeout(() => ctrl.abort(), 10000);
+      try {
+        const r = await fetch(STATUS_API(server.ip, server.port), { signal: ctrl.signal, cache: 'no-store' });
+        const text = await r.text();
+        let data;
+        try { data = JSON.parse(text); } catch { throw new Error('Geçersiz yanıt'); }
+        return normalizeStatus(data);
+      } finally {
+        clearTimeout(t);
+      }
+    }
+
+    function renderServer(server, data, error) {
+      const id = server.id;
+      const nameEl = $('name-' + id);
+      const statusEl = $('status-' + id);
+      const playersEl = $('players-' + id);
+      const mapEl = $('map-' + id);
+      const pillEl = $('pill-' + id);
+      const updatedEl = $('updated-' + id);
+      const listEl = $('plist-' + id);
+
+      if (error || !data) {
+        setDot('dot-' + id, 'off');
+        pillEl.textContent = 'Hata';
+        statusEl.textContent = 'Veri alınamadı';
+        statusEl.style.color = '#ff9a90';
+        playersEl.textContent = '- / -';
+        mapEl.textContent = '-';
+        mapEl.title = '-';
+        updatedEl.textContent = 'Durum alınamadı. Daha sonra tekrar dene.';
+        listEl.innerHTML = '<li><span>!</span>Oyuncu listesi yüklenemedi.</li>';
+        return { online: false, players: 0 };
+      }
+
+      if (data.name) nameEl.textContent = data.name;
+
+      const isFull = data.online && data.maxPlayers > 0 && data.players >= data.maxPlayers;
+      if (data.online) {
+        setDot('dot-' + id, 'on');
+        pillEl.textContent = isFull ? 'FULL' : 'Aktif';
+        statusEl.textContent = isFull ? 'Aktif (Dolu)' : 'Aktif / Çevrimiçi';
+        statusEl.style.color = '#9be86a';
+        if (isFull) { pillEl.style.borderColor = 'rgba(232,195,90,.45)'; pillEl.style.color = '#f0d37a'; }
+      } else {
+        setDot('dot-' + id, 'off');
+        pillEl.textContent = 'Kapalı';
+        statusEl.textContent = 'Çevrimdışı';
+        statusEl.style.color = '#ff9a90';
+      }
+
+      playersEl.textContent = data.players + ' / ' + data.maxPlayers;
+      mapEl.textContent = data.map || '-';
+      mapEl.title = data.map || '-';
+
+      const when = fmtTime(data.checkedAt);
+      updatedEl.textContent = (when ? ('Son kontrol: ' + when) : 'Son kontrol: şimdi') + (data.source ? (' · Kaynak: ' + data.source) : '');
+
+      // Player list
+      listEl.innerHTML = '';
+      const players = (data.playerList || []).filter(p => p && p.name);
+      if (players.length === 0) {
+        listEl.innerHTML = '<li><span>-</span>' + (data.online ? 'Oyuncu bilgisi görünmüyor.' : 'Sunucu çevrimdışı.') + '</li>';
+      } else {
+        // sort by score desc if present
+        players.sort((a,b) => (Number(b.score)||0) - (Number(a.score)||0));
+        players.forEach((p, i) => {
+          const li = document.createElement('li');
+          const score = (p.score !== undefined && p.score !== null && p.score !== '') ? (' · ' + p.score + ' skor') : '';
+          li.innerHTML = '<span>' + (i+1) + '.</span>' + esc(p.name) + '<span style="color:#6f7e6a">' + esc(score) + '</span>';
+          li.title = p.name;
+          listEl.appendChild(li);
+        });
+      }
+
+      return { online: data.online, players: data.online ? data.players : 0 };
+    }
+
+    function renderSkeletonRows() {
+      const body = $('top15Body');
+      body.innerHTML = '';
+      for (let i = 0; i < 8; i++) {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td class="rank">${String(i+1).padStart(2,'0')}</td>
+          <td><div class="skeleton" style="max-width:220px"></div></td>
+          <td><div class="skeleton" style="max-width:120px"></div></td>
+          <td><div class="skeleton" style="max-width:60px"></div></td>
+          <td><div class="skeleton" style="max-width:60px"></div></td>
+          <td><div class="skeleton" style="max-width:50px"></div></td>
+        `;
+        body.appendChild(tr);
+      }
+    }
+    async function loadTop15() {
+      const label = $('rankingLabel');
+      const meta = $('rankingMeta');
+      const foot = $('rankingFoot');
+      renderSkeletonRows();
+      label.textContent = 'Sıralama yükleniyor...';
+      meta.textContent = '';
+      try {
+        const ctrl = new AbortController();
+        const t = setTimeout(() => ctrl.abort(), 15000);
+        const r = await fetch(TOP15_API(), { cache: 'no-store', signal: ctrl.signal });
+        clearTimeout(t);
+        const data = await r.json();
+        const rows = Array.isArray(data.rows) ? data.rows : [];
+        const body = $('top15Body');
+        body.innerHTML = '';
+
+        if (!rows.length) {
+          body.innerHTML = '<tr><td colspan="6" style="padding:26px 16px; color:#97a692;">Sıralama verisi bulunamadı.</td></tr>';
+        } else {
+          rows.forEach((p, i) => {
+            const tr = document.createElement('tr');
+            const rank = String(i + 1).padStart(2, '0');
+            const name = esc(p.name || 'Oyuncu');
+            const rutbe = esc(p.rutbe || '-');
+            const zombie = Number.isFinite(+p.zombie) ? String(+p.zombie) : '-';
+            const enfekte = Number.isFinite(+p.enfekte) ? String(+p.enfekte) : '-';
+            const kda = (p.kda !== undefined && p.kda !== null && p.kda !== '') ? String(p.kda) : '-';
+            tr.innerHTML = `
+              <td class="rank">${rank}</td>
+              <td class="player-name" title="${name}">${name}</td>
+              <td><span class="badge-rank">${rutbe}</span></td>
+              <td class="num">${esc(zombie)}</td>
+              <td class="num">${esc(enfekte)}</td>
+              <td class="num kda">${esc(kda)}</td>
+            `;
+            body.appendChild(tr);
+          });
+        }
+
+        const live = !!data.live;
+        const updated = fmtTime(data.updated_at);
+        if (live) {
+          label.textContent = 'Canlı sıralama aktif';
+          label.style.color = '#cfe8be';
+          meta.textContent = updated ? ('Son güncelleme: ' + updated) : 'Canlı veri gösteriliyor.';
+        } else {
+          label.textContent = data.message || 'Canlı kaynağa ulaşılamadı; son kayıt gösteriliyor.';
+          label.style.color = '#e7d28a';
+          meta.textContent = updated ? ('Son başarılı güncelleme: ' + updated) : '';
+        }
+        foot.textContent = 'Kaynak: furiazm.com/api/top15.php' + (data.source ? (' · ' + data.source) : '');
+      } catch (e) {
+        const body = $('top15Body');
+        body.innerHTML = '<tr><td colspan="6" style="padding:26px 16px; color:#ffad9f;">Sıralama yüklenemedi. İnternet bağlantısını kontrol edip yenileyebilirsin.</td></tr>';
+        label.textContent = 'Sıralama yüklenemedi';
+        label.style.color = '#ffad9f';
+        meta.textContent = 'Hata: ' + (e && e.message ? e.message : 'bilinmiyor');
+      }
+    }
+
+    async function loadStatuses() {
+      const globalDot = $('globalDot');
+      const globalText = $('globalLiveText');
+      globalDot.className = 'dot';
+      globalText.textContent = 'Durum kontrol ediliyor...';
+
+      const results = await Promise.all(SERVERS.map(async (s) => {
+        try {
+          const data = await fetchStatus(s);
+          return { server: s, data, error: null };
+        } catch (e) {
+          return { server: s, data: null, error: e };
+        }
+      }));
+
+      let totalPlayers = 0;
+      let onlineCount = 0;
+      results.forEach(r => {
+        const out = renderServer(r.server, r.data, r.error);
+        totalPlayers += out.players;
+        if (out.online) onlineCount++;
+      });
+
+      $('totalPlayers').textContent = String(totalPlayers);
+      $('onlineServers').textContent = onlineCount + ' / ' + SERVERS.length;
+      const now = new Date();
+      $('lastCheck').textContent = now.toLocaleTimeString('tr-TR', { hour:'2-digit', minute:'2-digit' });
+
+      if (onlineCount > 0) {
+        globalDot.className = 'dot on';
+        globalText.textContent = onlineCount + ' sunucu aktif';
+      } else {
+        // maybe errors
+        const anyData = results.some(r => r.data);
+        if (!anyData) {
+          globalDot.className = 'dot off';
+          globalText.textContent = 'Durum alınamadı';
+        } else {
+          globalDot.className = 'dot off';
+          globalText.textContent = 'Sunucular çevrimdışı';
+        }
+      }
+    }
+
+    async function refreshAll() {
+      const btn = $('refreshBtn');
+      btn.disabled = true;
+      btn.style.opacity = '.7';
+      await Promise.all([loadStatuses(), loadTop15()]);
+      btn.disabled = false;
+      btn.style.opacity = '';
+    }
+
+    // Copy buttons
+    document.addEventListener('click', async (e) => {
+      const copyBtn = e.target.closest('[data-copy]');
+      if (copyBtn) {
+        const val = copyBtn.getAttribute('data-copy');
+        try {
+          await navigator.clipboard.writeText(val);
+          const old = copyBtn.textContent;
+          copyBtn.textContent = 'Kopyalandı';
+          setTimeout(() => copyBtn.textContent = old, 1400);
+        } catch {
+          // fallback
+          const ta = document.createElement('textarea');
+          ta.value = val; document.body.appendChild(ta); ta.select();
+          try { document.execCommand('copy'); copyBtn.textContent = 'Kopyalandı'; setTimeout(()=>copyBtn.textContent='IP Kopyala',1400);} catch {}
+          document.body.removeChild(ta);
+        }
+      }
+
+      const toggle = e.target.closest('[data-toggle]');
+      if (toggle) {
+        const id = toggle.getAttribute('data-toggle');
+        const list = $(id);
+        const show = !list.classList.contains('show');
+        list.classList.toggle('show', show);
+        toggle.setAttribute('aria-expanded', show ? 'true' : 'false');
+        toggle.innerHTML = '<span aria-hidden="true">' + (show ? '▾' : '▸') + '</span> ' + (show ? 'Oyuncu listesini gizle' : 'Oyuncu listesini göster');
+      }
     });
 
-    zs.forEach(function (z) { put(buf, z.h > 0 ? zhit : zomb[f], Math.round(z.x)); });
-    put(buf, human[f], HX);
-    if (t % 11 === 1) buf[2][HX - 1] = '<';
-    bullets.forEach(function (b) { var x = Math.round(b.x); if (x >= 0 && x < RW) buf[2][x] = '='; });
-    sparks = sparks.filter(function (s) { s.l--; var x = Math.round(s.x); if (x >= 0 && x < RW) buf[2][x] = s.l % 2 ? '*' : '+'; return s.l > 0; });
+    $('refreshBtn').addEventListener('click', refreshAll);
 
-    var ground = '';
-    for (var i = 0; i < RW; i++) ground += P[(i + t) % P.length];
-    $('runner').textContent = buf.map(function (r) { return r.join(''); }).join('\n') + '\n' + ground;
-  }, 70);
+    // Init
+    renderSkeletonRows();
+    refreshAll();
 
-  /* ---- nişangâh: hareketli hedefi takip edip ateş eder ---- */
-  var CW = 31, ct = 0, tx = 15, chx = 15, cool = 10, shot = 0, score = 0;
-  setInterval(function () {
-    if (document.hidden) return;
-    ct++;
-    tx = 15 + Math.sin(ct * .09) * 11 + Math.sin(ct * .23) * 3;
-    chx += (tx - chx) * .22;
-    cool--;
-    if (cool <= 0 && Math.abs(chx - tx) < 1.5) { shot = 5; score++; cool = 26; }
-    if (shot > 0) shot--;
-    var rows = [0, 1, 2, 3, 4, 5, 6].map(function () { return new Array(CW).fill(' '); });
-    var T = Math.round(tx), C = Math.round(chx);
-    putStr(rows[0], 0, 'HS: ' + String(score).padStart(3, '0'));
-    if (shot > 0) putStr(rows[0], CW - 6, 'BANG!');
-    rows[3][T - 1] = '('; rows[3][T] = 'o'; rows[3][T + 1] = ')';
-    rows[2][T - 1] = '_'; rows[2][T] = '|'; rows[2][T + 1] = '_';
-    [1, 2, 4, 5].forEach(function (r) { if (C >= 0 && C < CW) rows[r][C] = '|'; });
-    putStr(rows[3], C - 4, '--'); putStr(rows[3], C + 3, '--');
-    rows[3][C] = shot > 0 ? '*' : '+';
-    if (shot > 0 && shot % 2) { putStr(rows[3], C - 2, '*'); putStr(rows[3], C + 2, '*'); }
-    rows[6] = new Array(CW).fill('_');
-    $('cross').textContent = rows.map(function (r) { return r.join(''); }).join('\n');
-  }, 60);
-
-  /* ---- yazılan konsol: yazar, bağlanır, girer ---- */
-  var line = $('t-line'), out = $('t-out');
-  async function run() {
-    var items = [['connect 95.173.173.155', 'Zombie'], ['connect 95.173.173.51', 'Pro Public']], i = 0;
-    await sleep(1600);
-    for (;;) {
-      var it = items[i++ % 2];
-      line.textContent = ''; out.textContent = '';
-      for (var k = 0; k < it[0].length; k++) { line.textContent += it[0][k]; await sleep(45 + Math.random() * 60); }
-      await sleep(350);
-      for (var s = 0; s <= 14; s++) {
-        out.textContent = '|/-\\'[s % 4] + ' Bağlanılıyor... [' + '#'.repeat(s) + '.'.repeat(14 - s) + '] ' + Math.round(s / 14 * 100) + '%';
-        await sleep(90);
-      }
-      out.innerHTML = 'Bağlanılıyor... [##############] 100%\n<span class="ok">FURIA ' + it[1] + ' sunucusuna girdin.</span>';
-      await sleep(2400);
-    }
-  }
-  run();
-})();
-</script>
-
-</body></html>
+    // Auto refresh every 45s
+    setInterval(() => {
+      if (!document.hidden) loadStatuses();
+    }, 45000);
+    // Top15 less frequent
+    setInterval(() => {
+      if (!document.hidden) loadTop15();
+    }, 120000);
+  </script>
+</body>
+</html>
